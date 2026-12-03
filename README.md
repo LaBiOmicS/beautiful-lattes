@@ -3,7 +3,7 @@
 <h1 align="center">Beautiful Lattes</h1>
 
 <p align="center"><b>O seu Currículo Lattes, bonito de ler.</b><br>
-8 temas, layout para celular, análise da produção, impressão caprichada e exportação para Zotero, Mendeley, LaTeX e mais.</p>
+9 temas, layout para celular, análise da produção, impressão caprichada e exportação para Zotero, Mendeley, LaTeX e mais.</p>
 
 <p align="center">
   <img alt="versão alfa" src="https://img.shields.io/badge/vers%C3%A3o-alfa-FFC107">
@@ -47,7 +47,7 @@ O Lattes guarda tudo, mas espalha os dados em abas e listas longas, e a impress�
 
 | No Lattes de sempre | Com o Beautiful Lattes |
 |---|---|
-| Uma aparência só, pensada para a tela grande | 8 temas e um layout próprio para o celular |
+| Uma aparência só, pensada para a tela grande | 9 temas e um layout próprio para o celular |
 | Produção em listas longas, uma aba por vez | Busca, filtros por ano e categoria e "só com JCR" numa lista única |
 | Números soltos, sem visão do conjunto | Análise com indicadores e gráficos em 5 anos, 10 anos ou na carreira |
 | Referências num formato fixo | ABNT, APA ou Vancouver, com o seu nome em destaque e botão de copiar |

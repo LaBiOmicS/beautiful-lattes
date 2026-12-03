@@ -1,4 +1,4 @@
-O Beautiful Lattes redesenha os currículos da nova Plataforma Lattes na hora em que você os abre. São 8 temas, um layout próprio para o celular, um painel de análise da produção, referências em ABNT, APA ou Vancouver, uma versão para impressão caprichada e exportação para Zotero, Mendeley, LaTeX e mais. Tudo no seu navegador, com a API pública do CNPq.
+O Beautiful Lattes redesenha os currículos da nova Plataforma Lattes na hora em que você os abre. São 9 temas, um layout próprio para o celular, um painel de análise da produção, referências em ABNT, APA ou Vancouver, uma versão para impressão caprichada e exportação para Zotero, Mendeley, LaTeX e mais. Tudo no seu navegador, com a API pública do CNPq.
 
 POR QUE INSTALAR
 

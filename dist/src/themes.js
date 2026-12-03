@@ -12,6 +12,7 @@
     { id: "periodico", nome: "Periódico", desc: "Barra lateral, estilo revista científica", swatch: ["#f6f8f9", "#0b6e75", "#1c2b33"] },
     { id: "noturno", nome: "Noturno", desc: "Modo escuro, confortável para leitura", swatch: ["#12161c", "#7cc4ff", "#e6e9ee"] },
     { id: "compacto", nome: "Compacto", desc: "Denso e econômico, ideal para impressão", swatch: ["#ffffff", "#2f4b7c", "#202020"] },
+    { id: "lattes-antigo", nome: "Lattes antigo", desc: "No estilo da Plataforma Lattes de antes de 2024", swatch: ["#e1eaf2", "#326c99", "#333333"] },
   ];
 
   LD.CITE_STYLES = [

@@ -238,6 +238,164 @@
 .ld-app[data-theme="compacto"] .ld-prose p { margin-bottom: 0.4em; }
 .ld-app[data-theme="compacto"] .ld-chart-box { padding: 8px 10px 4px; }
 
+/* ================================================================== */
+/* Lattes antigo — o visual da Plataforma Lattes de antes de 2024       */
+/* (fundo azul-acinzentado, cartão branco com sombra, Tahoma, títulos   */
+/* em #326C99). Mesma estrutura dos outros temas; só muda o estilo.     */
+/* ================================================================== */
+
+.ld-app[data-theme="lattes-antigo"] {
+  --ld-bg: #e1eaf2;
+  --ld-surface: #ffffff;
+  --ld-text: #333333;
+  --ld-muted: #666666;
+  --ld-faint: #888888;
+  --ld-border: #c5d8e6;
+  --ld-accent: #326c99;
+  --ld-accent-ink: #ffffff;
+  --ld-accent-soft: #e1eaf2;
+  --ld-link: #1d66ad;
+  --ld-self: #000000;
+  --ld-c1: #326c99;
+  --ld-c2: #a6c0d9;
+  --ld-c3: #ffb515;
+  --ld-toolbar-bg: #ffffff;
+  --ld-toolbar-ink: #333333;
+  /* séries dos gráficos: as cores das legendas dos gráficos antigos, escurecidas para leitura */
+  --ld-s1: #326c99;
+  --ld-s2: #d62f2f;
+  --ld-s3: #5f8a00;
+  --ld-s4: #ffb515;
+  --ld-on-s4: #0b0b0b;
+  --ld-gridline: #dde6ee;
+  --ld-axisline: #a6c0d9;
+  --ld-card-bg: #f4f8fb;
+  --ld-card-border: #c5d8e6;
+
+  --ld-font-body: Tahoma, Geneva, Verdana, "DejaVu Sans", sans-serif;
+  --ld-font-head: Tahoma, Geneva, Verdana, "DejaVu Sans", sans-serif;
+  --ld-font-ui: Tahoma, Geneva, Verdana, "DejaVu Sans", sans-serif;
+  --ld-size: 13px;
+  --ld-lh: 1.5;
+  --ld-h1: 1.55rem;
+  --ld-h2: 18px;
+  --ld-h2-transform: none;
+  --ld-h2-spacing: 0;
+  --ld-radius: 4px;
+  --ld-maxw: 1180px;
+  --ld-side-w: 240px;
+  --ld-gap: 16px;
+  --ld-section-gap: 30px;
+  --ld-item-gap: 5px;
+  --ld-year-w: 3.6em;
+  /* foto: 95 px, cantos de 8 px e filete azul, como era */
+  --ld-photo: 95px;
+  --ld-photo-radius: 8px;
+  --ld-photo-pad: 0px;
+  --ld-photo-ring: #a0bad5;
+  -webkit-font-smoothing: auto;
+}
+.ld-app[data-theme="lattes-antigo"] .ld-photo { border: 1px solid #a0bad5; box-shadow: none; }
+
+/* Cabeçalho: faixa branca com filete azul embaixo. */
+.ld-app[data-theme="lattes-antigo"] .ld-toolbar { border-bottom: 2px solid #01629b; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+.ld-app[data-theme="lattes-antigo"] .ld-brand { color: #326c99; font-weight: 700; }
+.ld-app[data-theme="lattes-antigo"] .ld-logo { border-radius: 4px; background: #326c99; font-family: var(--ld-font-ui); font-size: 13px; }
+.ld-app[data-theme="lattes-antigo"] .ld-toolbar .ld-btn {
+  background: #efefef; border: 1px solid #aeaeae; border-radius: 3px; color: #555;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5); font-size: 12px; padding: 4px 10px;
+}
+.ld-app[data-theme="lattes-antigo"] .ld-toolbar .ld-btn:hover { background: #e2e8ee; }
+.ld-app[data-theme="lattes-antigo"] .ld-toolbar .ld-btn-ghost { background: transparent; border-color: transparent; color: #326c99; }
+.ld-app[data-theme="lattes-antigo"] .ld-toolbar .ld-select { border-color: #8dafcd; border-radius: 5px; }
+
+/* Perfil, lateral e conteúdo em cartões brancos com a sombra de antes. */
+.ld-app[data-theme="lattes-antigo"] .ld-hero { padding-top: 18px; }
+.ld-app[data-theme="lattes-antigo"] .ld-hero-inner,
+.ld-app[data-theme="lattes-antigo"] .ld-side,
+.ld-app[data-theme="lattes-antigo"] .ld-main {
+  background: #ffffff; border-radius: 4px; box-shadow: 1px 1px 3px #a6a6a6;
+}
+.ld-app[data-theme="lattes-antigo"] .ld-hero-inner { padding: 18px 22px; }
+.ld-app[data-theme="lattes-antigo"] .ld-shell { padding-top: 16px; }
+.ld-app[data-theme="lattes-antigo"] .ld-side { padding: 12px 10px; gap: 14px; }
+.ld-app[data-theme="lattes-antigo"] .ld-main { padding: 18px 26px 26px; }
+.ld-app[data-theme="lattes-antigo"] .ld-name { font-weight: 700; letter-spacing: 0; color: #333; }
+.ld-app[data-theme="lattes-antigo"] .ld-affil { font-size: 12px; color: #333; }
+.ld-app[data-theme="lattes-antigo"] .ld-chip { border-radius: 3px; border-color: #a6c0d9; background: #f4f8fb; }
+.ld-app[data-theme="lattes-antigo"] .ld-metrics th { text-transform: none; letter-spacing: 0; color: #326c99; border-bottom: 2px solid #d1e0f5; }
+
+/* Menu de seções: links azuis; o item atual em "botão afundado", como no menu antigo. */
+.ld-app[data-theme="lattes-antigo"] .ld-nav ul { border-left: 0; }
+.ld-app[data-theme="lattes-antigo"] .ld-nav button {
+  border-left: 0; margin: 1px 0; padding: 4px 9px; border-radius: 4px; font-size: 12px; color: #326c99;
+}
+.ld-app[data-theme="lattes-antigo"] .ld-nav button:hover { background: #f0f4f8; color: #2e5469; }
+.ld-app[data-theme="lattes-antigo"] .ld-nav button.is-active {
+  background: #d6dfe4; color: #2e5469; font-weight: 700;
+  box-shadow: inset 1px 1px 3px rgba(46, 84, 105, 0.55); text-shadow: -1px 1px 0 #e6ecef;
+}
+
+/* Títulos: o "title-wrapper" (18 px, normal, azul) e as faixas de subtítulo. */
+.ld-app[data-theme="lattes-antigo"] .ld-h2 {
+  font-weight: 400; color: #326c99; border-bottom: 1px solid #a6c0d9; padding-bottom: 5px; margin-bottom: 14px;
+}
+.ld-app[data-theme="lattes-antigo"] :is(.ld-h3, .ld-cat) {
+  background: #e1eaf2; color: #326c99; font-size: 12.5px; font-weight: 700; padding: 3px 8px; border-radius: 2px; margin: 18px 0 8px;
+}
+.ld-app[data-theme="lattes-antigo"] .ld-h4 { font-size: 12.5px; font-weight: 700; color: #006699; }
+.ld-app[data-theme="lattes-antigo"] .ld-count { background: transparent; color: var(--ld-muted); font-weight: 400; padding: 0; }
+.ld-app[data-theme="lattes-antigo"] .ld-count::before { content: "("; }
+.ld-app[data-theme="lattes-antigo"] .ld-count::after { content: ")"; }
+
+/* Resumo: justificado e com recuo de primeira linha. */
+.ld-app[data-theme="lattes-antigo"] .ld-prose p { text-align: justify; text-indent: 20px; line-height: 1.6; }
+
+/* Listas: o ano (ou período) em negrito, alinhado à direita da coluna, sem filetes entre itens. */
+.ld-app[data-theme="lattes-antigo"] .ld-item { border-bottom: 0; }
+.ld-app[data-theme="lattes-antigo"] .ld-year-col { text-align: right; font-weight: 700; color: #333; font-size: 12px; padding-top: 1px; }
+.ld-app[data-theme="lattes-antigo"] .ld-tl-item { border-bottom: 1px dashed #c8c8c8; }
+.ld-app[data-theme="lattes-antigo"] :is(.ld-tl-when, .ld-when) { font-weight: 700; color: #333; font-size: 12px; }
+.ld-app[data-theme="lattes-antigo"] .ld-tl-when { text-align: right; }
+.ld-app[data-theme="lattes-antigo"] .ld-tl-title,
+.ld-app[data-theme="lattes-antigo"] .ld-job-inst { font-size: 13px; font-weight: 700; }
+.ld-app[data-theme="lattes-antigo"] .ld-job { border-bottom: 1px solid #e1eaf2; }
+.ld-app[data-theme="lattes-antigo"] .ld-acts { border-left-color: #c5d8e6; }
+.ld-app[data-theme="lattes-antigo"] .ld-title { font-weight: 400; }
+.ld-app[data-theme="lattes-antigo"] .ld-author-link { border-bottom: 0; }
+.ld-app[data-theme="lattes-antigo"] .ld-author-link:hover { color: #0f8bc8 !important; text-decoration: underline !important; }
+.ld-app[data-theme="lattes-antigo"] .ld-tag { border-radius: 3px; }
+.ld-app[data-theme="lattes-antigo"] .ld-tag-metric { border-color: #a6c0d9; }
+.ld-app[data-theme="lattes-antigo"] .ld-bullets li::marker { color: #326c99; }
+
+/* Indicadores e gráficos: as caixas claras dos antigos "Indicadores de produção". */
+.ld-app[data-theme="lattes-antigo"] .ld-analytics-head { border-bottom-color: #a6c0d9; }
+.ld-app[data-theme="lattes-antigo"] .ld-analytics-head .ld-h2 { border: 0; padding: 0; margin: 0; }
+.ld-app[data-theme="lattes-antigo"] .ld-kpi-value { font-weight: 400; color: #326c99; }
+.ld-app[data-theme="lattes-antigo"] .ld-card-title { font-size: 15px; font-weight: 400; color: #337999; }
+.ld-app[data-theme="lattes-antigo"] .ld-tile,
+.ld-app[data-theme="lattes-antigo"] .ld-chart-box { background: #f4f8fb; border-color: #c5d8e6; }
+.ld-app[data-theme="lattes-antigo"] .ld-tile-n { font-weight: 400; color: #326c99; }
+.ld-app[data-theme="lattes-antigo"] .ld-table th { text-transform: none; letter-spacing: 0; color: #333; background: #b3daf3; padding-left: 6px; font-size: 11px; }
+.ld-app[data-theme="lattes-antigo"] .ld-table td { padding-left: 6px; }
+.ld-app[data-theme="lattes-antigo"] .ld-table tr:hover td { background: #dbeaf9; }
+
+/* Filtros, campos e botões: bordas azuis arredondadas e o botão azul de antes. */
+.ld-app[data-theme="lattes-antigo"] .ld-filters { background: #ffffff; border-bottom-color: #a6c0d9; }
+.ld-app[data-theme="lattes-antigo"] :is(.ld-input, .ld-select) { border-color: #8dafcd; border-radius: 5px; }
+.ld-app[data-theme="lattes-antigo"] :is(.ld-input, .ld-select):focus { box-shadow: 0 0 3px 2px #a6d0eb; }
+.ld-app[data-theme="lattes-antigo"] .ld-more {
+  background: #2b9de1; color: #fff; border: 0; border-radius: 4px; box-shadow: 1px 1px 1px #2e5469; font-size: 11px;
+}
+.ld-app[data-theme="lattes-antigo"] .ld-more:hover { background: #2e5469; }
+.ld-app[data-theme="lattes-antigo"] .ld-seg { border-color: #8dafcd; }
+.ld-app[data-theme="lattes-antigo"] .ld-footer { border-top-color: #a6c0d9; }
+
+@media (max-width: 960px) {
+  .ld-app[data-theme="lattes-antigo"] .ld-side { background: transparent; box-shadow: none; padding: 0; }
+  .ld-app[data-theme="lattes-antigo"] .ld-main { padding: 14px 14px 20px; }
+}
+
 /* Impressão: os temas escuros imprimem claros. */
 @media print {
   .ld-app[data-theme="noturno"] {
@@ -245,6 +403,7 @@
     --ld-accent: #1f4e79; --ld-accent-soft: #eef3f8; --ld-link: #111; --ld-self: #111;
   }
   .ld-app[data-theme="periodico"] .ld-main { border: 0; padding: 0; }
+  .ld-app[data-theme="lattes-antigo"] :is(.ld-hero-inner, .ld-main, .ld-side) { box-shadow: none; padding: 0; }
   .ld-app[data-theme="suico"] .ld-section > .ld-h2 { position: static; }
 }
 

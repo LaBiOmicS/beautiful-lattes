@@ -32,7 +32,7 @@ test('content.js é o último script (depende de todos os outros)', () => {
 
 test('cada tema tem nome, descrição, amostra de cores e regras de CSS', () => {
   const css = ['styles/themes.css', 'styles/modern.css'].map(ler).join('\n');
-  assert.equal(LD.THEMES.length, 8);
+  assert.equal(LD.THEMES.length, 9);
   for (const t of LD.THEMES) {
     assert.ok(t.nome && t.desc && t.swatch?.length >= 2, t.id);
     assert.ok(css.includes(`[data-theme="${t.id}"]`), `sem CSS para o tema ${t.id}`);

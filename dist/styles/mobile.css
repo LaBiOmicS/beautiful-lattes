@@ -81,10 +81,13 @@
 
   /* Seções em cartão (Painel) com menos respiro lateral. */
   .ld-app .ld-section:not(.ld-section-analytics) { padding-left: 14px; padding-right: 14px; }
-  .ld-app:is([data-theme="classico"], [data-theme="suico"], [data-theme="compacto"], [data-theme="moderno"], [data-theme="periodico"], [data-theme="noturno"]) .ld-section:not(.ld-section-analytics) {
+  .ld-app:is([data-theme="classico"], [data-theme="suico"], [data-theme="compacto"], [data-theme="moderno"], [data-theme="periodico"], [data-theme="noturno"], [data-theme="lattes-antigo"]) .ld-section:not(.ld-section-analytics) {
     padding-left: 0; padding-right: 0;
   }
   .ld-app[data-theme="periodico"] .ld-main { padding: 0; border: 0; background: transparent; }
+  .ld-app[data-theme="lattes-antigo"] .ld-hero-inner { padding: 14px; }
+  .ld-app[data-theme="lattes-antigo"] .ld-mnav button { border-radius: 4px; color: #326c99; border-color: #a6c0d9; }
+  .ld-app[data-theme="lattes-antigo"] .ld-mnav button.is-active { background: #d6dfe4; color: #2e5469; border-color: #8dafcd; box-shadow: inset 1px 1px 3px rgba(46, 84, 105, 0.5); }
   .ld-app:is([data-theme="painel"], [data-theme="painel-escuro"]) .ld-hero-inner { padding: 16px; }
 
   /* Suíço: título da seção acima do conteúdo (a grade de 2 colunas não cabe). */

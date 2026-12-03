@@ -4,6 +4,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); 
 
 ## [Não publicado]
 
+### Novo
+- **Tema "Lattes antigo"**: o visual da Plataforma Lattes de antes de 2024 (fundo azul-acinzentado, cartões brancos com sombra, Tahoma, títulos em azul #326C99, ano em negrito à esquerda das referências, menu com o item atual "afundado"), com todos os recursos atuais: Análise, filtros, etiquetas, exportação e layout para celular.
+
 ### Mudado
 - **Fontes próprias**: Inter e Source Serif 4 (SIL OFL 1.1) vêm com a extensão, e os temas ficam iguais em Windows, macOS e Linux, sem depender do que está instalado.
 - **Referências mais fáceis de ler** no Painel, Painel escuro e Moderno: título em seminegrito e, na ABNT, o periódico em itálico (destaque aceito pela NBR 6023), sem parede de negrito.
