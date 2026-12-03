@@ -69,7 +69,9 @@ Funciona também no Edge, no Brave e em outros navegadores baseados no Chromium 
 
 ### Atualizar para uma nova versão
 
-Baixe a versão nova, extraia na **mesma pasta** (substituindo os arquivos) e clique em ↻ no cartão da extensão em `chrome://extensions`. As suas escolhas de tema e estilo continuam salvas.
+A extensão avisa sozinha quando sai uma versão nova: o ícone ganha um **1** vermelho, a barra do currículo mostra **"Versão X disponível"** e o popup traz o link e o passo a passo. Para isso, ela consulta a página de versões do GitHub no máximo uma vez por dia; dá para desligar em **Avisar quando houver versão nova**, no rodapé do popup.
+
+Para atualizar, baixe a versão nova, extraia na **mesma pasta** (substituindo os arquivos) e clique em **Recarregar extensão** no popup (ou em ↻ no cartão da extensão em `chrome://extensions`). As suas escolhas de tema e estilo continuam salvas.
 
 ---
 
@@ -147,6 +149,7 @@ A [Lattes Metrics](https://labiomics.github.io/lattes-metrics/), do mesmo labora
 - Tudo é montado no seu navegador. A extensão não tem servidor, conta nem rastreamento.
 - Ela guarda só as suas preferências (tema, tema no celular, estilo de referência e se o Lattinho está acordado). Os currículos não são armazenados.
 - Fala apenas com `busca-cv-lattes.cnpq.br` e com a API pública `busca-cv-lattes-api.cnpq.br`, a mesma que a página do CNPq usa. Os arquivos exportados são gerados no navegador.
+- Na instalação manual, uma vez por dia, pergunta ao GitHub qual é a última versão (sem enviar nenhum dado seu); dá para desligar no popup. Instalada pela Chrome Web Store, não faz essa consulta.
 
 Política completa em [`PRIVACY.md`](PRIVACY.md).
 

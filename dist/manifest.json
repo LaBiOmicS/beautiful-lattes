@@ -19,6 +19,9 @@
       "32": "icons/icon32.png"
     }
   },
+  "background": {
+    "service_worker": "src/background.js"
+  },
   "permissions": [
     "storage"
   ],
@@ -41,6 +44,7 @@
         "src/analytics.js",
         "src/lattinho.js",
         "src/export.js",
+        "src/update.js",
         "src/render.js",
         "src/content.js"
       ],

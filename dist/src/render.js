@@ -666,6 +666,18 @@
   /* Barra de ferramentas                                                 */
   /* ------------------------------------------------------------------ */
 
+  // Aviso de versão nova (instalação manual): link para a página da versão no GitHub.
+  function updateBadge() {
+    const u = LD.update?.state;
+    if (!u?.newer) return null;
+    return h("a", {
+      class: "ld-update", href: u.page, target: "_blank", rel: "noopener noreferrer",
+      title: `Você tem a versão ${u.current}. Baixe a ${u.latest}, substitua os arquivos da pasta da extensão e recarregue-a em chrome://extensions.`,
+    }, h("span", { class: "ld-update-dot", "aria-hidden": "true" }),
+      h("span", { class: "ld-update-long" }, `Versão ${u.latest} disponível`),
+      h("span", { class: "ld-update-short", "aria-hidden": "true" }, "Atualizar"));
+  }
+
   function toolbar(m, settings, handlers) {
     const themeSel = h("select", { class: "ld-select", "aria-label": "Tema" }, LD.THEMES.map((t) => h("option", { value: t.id, title: t.desc }, t.nome)));
     themeSel.value = settings.theme;
@@ -677,6 +689,7 @@
     return h("header", { class: "ld-toolbar" },
       h("div", { class: "ld-brand" }, h("span", { class: "ld-logo", "aria-hidden": "true" }, "L"), h("span", null, "Beautiful Lattes")),
       h("div", { class: "ld-tools" },
+        updateBadge(),
         h("label", { class: "ld-tool" }, h("span", null, "Tema"), themeSel),
         h("label", { class: "ld-tool" }, h("span", null, "Referências"), citeSel),
         exportMenu(m, handlers),
@@ -975,5 +988,5 @@
     return root;
   }
 
-  LD.render = { preencherEtiquetasLM, renderApp, renderLoading, renderError, renderPrint, filtrarProducao, temFiltro };
+  LD.render = { preencherEtiquetasLM, updateBadge, renderApp, renderLoading, renderError, renderPrint, filtrarProducao, temFiltro };
 })();

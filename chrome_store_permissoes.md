@@ -39,6 +39,11 @@
 > public sections (profile, education, positions, projects, publications, supervisions) to build
 > the redesigned page. Only the public Lattes ID is sent.
 
+**Background service worker** (sem permissão nova)
+> Only used to tell users of manually installed copies that a new release exists (icon badge and a
+> notice). It does nothing when the extension was installed from the Chrome Web Store (the manifest
+> then has an `update_url`), so the store build never contacts GitHub.
+
 **Remote code**
 > No. All scripts ship inside the package. Only web fonts are loaded from Google Fonts, which the
 > original Lattes page already uses.

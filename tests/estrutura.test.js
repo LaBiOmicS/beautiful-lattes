@@ -14,6 +14,7 @@ test('todo arquivo citado no manifesto existe', () => {
   const arquivos = [
     ...Object.values(m.icons),
     m.action.default_popup,
+    m.background.service_worker,
     ...m.content_scripts.flatMap((c) => [...(c.js || []), ...(c.css || [])]),
     ...m.web_accessible_resources.flatMap((w) => w.resources),
   ];
@@ -24,6 +25,12 @@ test('os estilos que o content.js carrega são os mesmos expostos no manifesto, 
   const lista = ler('src/content.js').match(/const files = \[([^\]]+)\]/)[1].match(/"([^"]+)"/g).map((s) => s.slice(1, -1));
   assert.deepEqual(lista, m.web_accessible_resources[0].resources);
   assert.equal(lista.at(-1), 'styles/print.css', 'print.css precisa vir por último');
+});
+
+test('o service worker carrega o update.js, que também vai para a página e o popup', () => {
+  assert.match(ler(m.background.service_worker), /importScripts\("update\.js"\)/);
+  assert.ok(m.content_scripts[0].js.includes('src/update.js'));
+  assert.match(ler('popup/popup.html'), /src\/update\.js/);
 });
 
 test('content.js é o último script (depende de todos os outros)', () => {

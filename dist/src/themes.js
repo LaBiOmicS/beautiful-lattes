@@ -22,7 +22,8 @@
   ];
 
   // themeMobile: tema usado em telas pequenas ("" = o mesmo do computador).
-  LD.DEFAULTS = { enabled: true, theme: "painel", themeMobile: "", cite: "abnt", lang: "pt" };
+  // updateCheck: avisar quando houver versão nova (só na instalação manual; ver src/update.js).
+  LD.DEFAULTS = { enabled: true, theme: "painel", themeMobile: "", cite: "abnt", lang: "pt", updateCheck: true };
 
   // Largura máxima (px) em que vale o layout móvel; deve casar com styles/mobile.css.
   LD.MOBILE_MAX = 640;

@@ -14,6 +14,16 @@
     </div>
   </header>
 
+  <section id="update" class="update" hidden>
+    <p class="update-title"><span class="dot" aria-hidden="true"></span><span id="update-msg"></span></p>
+    <ol class="update-steps">
+      <li><a id="update-zip" href="#" target="_blank" rel="noopener noreferrer">Baixe o .zip da versão nova</a>
+        (<a id="update-page" href="#" target="_blank" rel="noopener noreferrer">novidades</a>).</li>
+      <li>Descompacte por cima da pasta onde a extensão está instalada.</li>
+      <li>Clique em <button type="button" id="update-reload" class="link">Recarregar extensão</button>.</li>
+    </ol>
+  </section>
+
   <label class="switch">
     <input type="checkbox" id="enabled">
     <span>Ativar nos currículos</span>
@@ -33,9 +43,17 @@
   <footer>
     Funciona em <code>busca-cv-lattes.cnpq.br/curriculo/…</code>.
     As alterações são aplicadas na hora.
+    <div class="version">
+      <span id="version"></span>
+      <button type="button" id="update-now" class="link" hidden>Verificar agora</button>
+    </div>
+    <label class="check" id="update-opt" hidden>
+      <input type="checkbox" id="updateCheck"> Avisar quando houver versão nova
+    </label>
   </footer>
 
   <script src="../src/themes.js"></script>
+  <script src="../src/update.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

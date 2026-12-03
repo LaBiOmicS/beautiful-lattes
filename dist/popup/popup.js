@@ -65,11 +65,61 @@
     render(current);
   }
 
+  /* ------------------------- Versão e atualização ------------------------- */
+
+  const U = LD.update;
+  const dataBR = (t) => new Date(t).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+
+  function showUpdate(info, checking) {
+    const v = U.current();
+    const box = $("#update"), ver = $("#version"), now = $("#update-now");
+    if (U.isStoreInstall()) {
+      ver.textContent = `Versão ${v}, atualizada automaticamente pela Chrome Web Store.`;
+      box.hidden = true; now.hidden = true;
+      return;
+    }
+    $("#update-opt").hidden = false;
+    now.hidden = !current.updateCheck;
+    box.hidden = !info?.newer;
+    if (info?.newer) {
+      $("#update-msg").textContent = `Versão ${info.latest} disponível (você tem a ${info.current})`;
+      $("#update-zip").href = info.zip;
+      $("#update-page").href = info.page;
+    }
+    if (checking) ver.textContent = `Versão ${v} · verificando…`;
+    else if (!current.updateCheck) ver.textContent = `Versão ${v} (instalação manual).`;
+    else if (!info?.checkedAt) ver.textContent = `Versão ${v}.`;
+    else if (info.newer) ver.textContent = `Versão ${v}.`;
+    else if (info.error && !info.latest) ver.textContent = `Versão ${v} · não foi possível verificar agora.`;
+    else ver.textContent = `Versão ${v} · em dia (verificado em ${dataBR(info.checkedAt)}).`;
+  }
+
+  function askUpdate(force) {
+    showUpdate(null, true);
+    try {
+      chrome.runtime.sendMessage({ bl: "update", force }, (info) => {
+        void chrome.runtime.lastError;
+        showUpdate(info || null, false);
+      });
+    } catch { showUpdate(null, false); }
+  }
+
+  $("#update-now").addEventListener("click", () => askUpdate(true));
+  $("#update-reload").addEventListener("click", () => chrome.runtime.reload());
+  $("#updateCheck").addEventListener("change", (e) => {
+    save({ updateCheck: e.target.checked });
+    if (e.target.checked) askUpdate(false);
+    else showUpdate(null, false);
+  });
+
   $("#enabled").addEventListener("change", (e) => save({ enabled: e.target.checked }));
   $("#themeMobile").addEventListener("change", (e) => save({ themeMobile: e.target.value }));
 
   chrome.storage.sync.get(LD.DEFAULTS, (s) => {
     current = { ...LD.DEFAULTS, ...s };
     render(current);
+    $("#updateCheck").checked = current.updateCheck !== false;
+    if (U.isStoreInstall() || current.updateCheck === false) showUpdate(null, false);
+    else askUpdate(false);
   });
 })();

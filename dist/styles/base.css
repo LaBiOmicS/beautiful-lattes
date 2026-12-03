@@ -97,6 +97,16 @@
 }
 .ld-btn:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
 .ld-btn-ghost { border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
+/* Aviso de versão nova (instalação manual): pílula discreta na barra, com ponto vermelho. */
+.ld-app a.ld-update {
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  padding: 4px 10px; border-radius: 999px; font-family: var(--ld-font-ui); font-size: 12px; font-weight: 600;
+  color: inherit; border: 1px solid color-mix(in srgb, #d93025 45%, transparent);
+  background: color-mix(in srgb, #d93025 9%, transparent); text-decoration: none;
+}
+.ld-app a.ld-update:hover { background: color-mix(in srgb, #d93025 16%, transparent); text-decoration: none; }
+.ld-update-dot { width: 7px; height: 7px; border-radius: 50%; background: #d93025; flex: none; }
+.ld-update-short { display: none; }
 
 /* ------------------------------------------------------------------ */
 /* Layout                                                               */

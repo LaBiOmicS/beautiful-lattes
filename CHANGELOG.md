@@ -5,6 +5,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); 
 ## [Não publicado]
 
 ### Novo
+- **Aviso de versão nova na instalação manual**: no máximo uma vez por dia, a extensão consulta a última versão publicada no GitHub. Se houver uma mais nova, o ícone ganha um "1", a barra do currículo mostra "Versão X disponível" ("Atualizar" no celular) e o popup traz o link do .zip, o passo a passo e o botão "Recarregar extensão". O popup também mostra a versão instalada, tem "Verificar agora" e a opção de desligar o aviso. Instalada pela Chrome Web Store, a extensão não faz essa consulta.
 - **Tema "Lattes antigo"**: o visual da Plataforma Lattes de antes de 2024 (fundo azul-acinzentado, cartões brancos com sombra, Tahoma, títulos em azul #326C99, ano em negrito à esquerda das referências, menu com o item atual "afundado"), com todos os recursos atuais: Análise, filtros, etiquetas, exportação e layout para celular.
 
 ### Mudado

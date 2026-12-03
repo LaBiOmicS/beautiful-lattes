@@ -47,7 +47,9 @@
   });
 
   function apply(keys) {
+    if (keys.includes("updateCheck")) checkUpdate();
     if (keys.includes("enabled")) return route(true);
+    if (keys.every((k) => k === "updateCheck")) return;
     if (!shadow || !model) return;
     const app = shadow.querySelector(".ld-app");
     if (app && keys.every((k) => k === "theme" || k === "themeMobile")) return applyTheme();
@@ -86,6 +88,29 @@
     link.rel = "stylesheet";
     link.href = FONTS_HREF;
     (document.head || document.documentElement).appendChild(link);
+  }
+
+  /* ------------------------- Aviso de versão nova ----------------------- */
+
+  // Pede ao service worker o estado da versão (ele consulta o GitHub no máximo uma vez por dia,
+  // e só na instalação manual) e mostra ou tira o aviso da barra, sem re-renderizar.
+  function checkUpdate() {
+    try {
+      chrome.runtime.sendMessage({ bl: "update" }, (info) => {
+        void chrome.runtime.lastError; // service worker indisponível: segue sem aviso
+        if (!LD.update) return;
+        LD.update.state = info || null;
+        paintUpdate();
+      });
+    } catch { /* contexto invalidado (extensão recarregada) */ }
+  }
+
+  function paintUpdate() {
+    const tools = shadow?.querySelector(".ld-toolbar .ld-tools");
+    if (!tools) return;
+    tools.querySelector(":scope > .ld-update")?.remove();
+    const b = LD.render.updateBadge?.();
+    if (b) tools.prepend(b);
   }
 
   /* ------------------------------ Montagem ----------------------------- */
@@ -338,6 +363,7 @@
     // Esconde a interface original o quanto antes para evitar "piscar".
     if (settings.enabled && ROUTE.test(location.pathname)) activate(true);
     route(true);
+    checkUpdate();
     // O site é uma SPA (Angular): acompanha mudanças de rota.
     let last = location.href;
     setInterval(() => {
