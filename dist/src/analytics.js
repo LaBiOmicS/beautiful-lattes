@@ -212,17 +212,7 @@
       { cols: ["Ano", "Artigos", "Outras bibl.", "Técnica"], rows: d.porAno.map((r) => [String(r.x), r.artigos, r.outrasBib, r.tecnica]) },
       { span: 12 }));
 
-    /* 2. Faixas de JCR */
-    cards.push(card("Artigos por faixa de JCR",
-      d.jcrs.length ? `Mediana ${fmt(median(d.jcrs))} · ${d.artigos.length - d.jcrs.length} artigos sem JCR informado` : null,
-      d.jcrs.length ? ch.columns(d.faixas, [{ key: "n", label: "Artigos", color: "--ld-s1" }], {
-        height: 190, label: "Artigos por faixa de fator de impacto",
-        tip: (r) => `JCR ${r.x}\n${r.n} artigo${r.n === 1 ? "" : "s"}`,
-      }) : null,
-      { cols: ["Faixa de JCR", "Artigos"], rows: d.faixas.map((f) => [f.x, f.n]) },
-      { span: 6, empty: "Nenhum artigo com JCR informado no período." }));
-
-    /* 3. Posição de autoria */
+    /* 2. Posição de autoria (faixa larga: é uma barra só) */
     const partes = [
       { label: "Primeiro autor", value: d.autoria.primeiro, color: "--ld-s1" },
       { label: "Coautor intermediário", value: d.autoria.meio, color: "--ld-s2" },
@@ -233,7 +223,17 @@
       d.identificados ? `${d.identificados} artigos com o pesquisador identificado na lista de autores${d.autoria.nd ? ` (${d.autoria.nd} não identificados)` : ""}` : null,
       d.identificados ? ch.segmented(partes) : null,
       { cols: ["Posição", "Artigos", "%"], rows: partes.map((p) => [p.label, p.value, `${pct(p.value, d.identificados)}%`]) },
-      { span: 6 }));
+      { span: 12 }));
+
+    /* 3. Faixas de JCR (ao lado dos periódicos: os dois cartões tratam de onde publica) */
+    cards.push(card("Artigos por faixa de JCR",
+      d.jcrs.length ? `Mediana ${fmt(median(d.jcrs))} · ${d.artigos.length - d.jcrs.length} artigos sem JCR informado` : null,
+      d.jcrs.length ? ch.columns(d.faixas, [{ key: "n", label: "Artigos", color: "--ld-s1" }], {
+        height: 190, label: "Artigos por faixa de fator de impacto",
+        tip: (r) => `JCR ${r.x}\n${r.n} artigo${r.n === 1 ? "" : "s"}`,
+      }) : null,
+      { cols: ["Faixa de JCR", "Artigos"], rows: d.faixas.map((f) => [f.x, f.n]) },
+      { span: 6, empty: "Nenhum artigo com JCR informado no período." }));
 
     /* 4. Periódicos */
     const topPer = d.periodicos.slice(0, 8);
@@ -246,7 +246,7 @@
       { cols: ["Periódico", "Artigos", "JCR"], rows: d.periodicos.map((p) => [LD.titleCase(p.nome), p.n, p.jcr ?? "—"]) },
       { span: 6 }));
 
-    /* 5. Coautores */
+    /* 5. Coautores (ao lado das orientações: os dois cartões tratam de pessoas) */
     const topCo = d.coautores.slice(0, 10);
     cards.push(card("Principais coautores", d.coautores.length ? `${d.coautores.length} coautores distintos · clique para filtrar` : null,
       topCo.length ? ch.hbars(topCo.map((c) => ({

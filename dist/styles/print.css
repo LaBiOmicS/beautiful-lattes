@@ -26,9 +26,9 @@
   --ld-accent-soft: #eef2f7;
   --ld-link: #161616;
   --ld-self: #000000;
-  --ld-font-body: "Source Serif 4", "Source Serif Pro", Charter, Georgia, serif;
-  --ld-font-head: Inter, "Helvetica Neue", Arial, sans-serif;
-  --ld-font-ui: Inter, "Helvetica Neue", Arial, sans-serif;
+  --ld-font-body: "BL Source Serif", "Source Serif 4", "Source Serif Pro", Charter, Georgia, serif;
+  --ld-font-head: "BL Inter", Inter, "Helvetica Neue", Arial, sans-serif;
+  --ld-font-ui: "BL Inter", Inter, "Helvetica Neue", Arial, sans-serif;
   --ld-font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   --ld-size: 10pt;
   --ld-small: 0.88em;

@@ -21,7 +21,7 @@ const ANO = 2026;
 // site do CNPq; a cola da vitrine está no fim deste arquivo).
 const manifesto = JSON.parse(fs.readFileSync(path.join(DIST, 'manifest.json'), 'utf8'));
 const SCRIPTS = manifesto.content_scripts[0].js.filter((f) => !/content\.js$/.test(f));
-const ESTILOS = manifesto.web_accessible_resources[0].resources;
+const ESTILOS = manifesto.web_accessible_resources[0].resources.filter((f) => f.endsWith('.css'));
 
 // ---- gerador com semente fixa ------------------------------------------------
 let semente = 20261203;
@@ -300,6 +300,12 @@ if (require.main === module) {
   const css = ESTILOS.map((f) => `/* ${f} */\n` + ler(f)).join('\n');
   const js = SCRIPTS.map((f) => `/* ===== ${f} ===== */\n` + ler(f)).join('\n');
   const cola = fs.readFileSync(path.join(__dirname, 'vitrine_cola.js'), 'utf8');
+  // Fontes: as mesmas @font-face de styles/page.css, com caminho relativo a docs/ (os
+  // arquivos são copiados para docs/fonts/).
+  const fontes = (ler('styles/page.css').match(/@font-face\s*{[^}]*}/g) || [])
+    .map((r) => r.replace(/chrome-extension:\/\/__MSG_@@extension_id__\//g, '')).join('\n');
+  fs.mkdirSync(path.join(RAIZ, 'docs/fonts'), { recursive: true });
+  for (const f of fs.readdirSync(path.join(DIST, 'fonts'))) fs.copyFileSync(path.join(DIST, 'fonts', f), path.join(RAIZ, 'docs/fonts', f));
 
   const saida = `/* Gerado por tools/vitrine_pagina.js — não editar. Beautiful Lattes ${manifesto.version}:
    * a interface real da extensão (dist/) com um currículo fictício. */
@@ -318,6 +324,7 @@ if (require.main === module) {
   window.BLVitrine = window.BLVitrine || {};
   window.BLVitrine.versao = ${JSON.stringify(manifesto.version)};
   window.BLVitrine.css = ${JSON.stringify(css)};
+  window.BLVitrine.fontes = ${JSON.stringify(fontes)};
   window.BLVitrine.modelo = ${JSON.stringify(modelo)};
   window.BLVitrine.etiquetasLM = ${JSON.stringify(etiquetasLM)};
   ${cola}

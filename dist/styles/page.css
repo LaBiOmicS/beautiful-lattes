@@ -1,5 +1,18 @@
 /* Beautiful Lattes — estilos aplicados ao documento original (fora do Shadow DOM). */
 
+/* Fontes da interface (Inter e Source Serif 4, SIL OFL 1.1; licenças em fonts/). Declaradas
+   aqui, no documento, porque o Chrome ignora @font-face dentro de Shadow DOM. Nomes próprios
+   ("BL ...") para não depender do que estiver instalado na máquina. */
+@font-face { font-family: "BL Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/inter-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "BL Inter"; font-style: italic; font-weight: 100 900; font-display: swap;
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/inter-latin-wght-italic.woff2") format("woff2"); }
+@font-face { font-family: "BL Source Serif"; font-style: normal; font-weight: 200 900; font-display: swap;
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/source-serif-4-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "BL Source Serif"; font-style: italic; font-weight: 200 900; font-display: swap;
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/source-serif-4-latin-wght-italic.woff2") format("woff2"); }
+
+
 /* Esconde a interface original quando a extensão está ativa: só o que é da página (o app
    Angular e o VLibras). Elementos de outras extensões no <body> (por exemplo, botões, janelas
    e avisos da Lattes Metrics) continuam visíveis. */
@@ -65,7 +78,7 @@ html:not(.ld-active) #beautiful-lattes-host {
 @page {
   size: A4;
   margin: 18mm 17mm 20mm;
-  @bottom-right { content: counter(page) " / " counter(pages); font: 8pt Inter, Arial, sans-serif; color: #777; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 8pt "BL Inter", Inter, Arial, sans-serif; color: #777; }
 }
 
 /* Lattes Metrics: o aviso "Atualizando dados..." dela é fixo no canto superior esquerdo e

@@ -1,8 +1,9 @@
+@font-face { font-family: "BL Inter"; font-style: normal; font-weight: 100 900; src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2"); }
 :root { color-scheme: light; }
 * { box-sizing: border-box; }
 body {
   width: 340px; margin: 0; padding: 16px;
-  font: 13px/1.45 Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  font: 13px/1.45 "BL Inter", Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
   color: #1c2b33; background: #fff;
 }
 header { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; }

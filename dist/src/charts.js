@@ -171,7 +171,8 @@
         t.style.visibility = el.clientWidth >= Number(t.dataset.need) ? "visible" : "hidden";
       });
     });
-    return h("div", null, bar, legend(parts.filter((p) => p.value)));
+    // legenda com a contagem de cada parte (as porcentagens já estão na barra)
+    return h("div", null, bar, legend(parts.filter((p) => p.value).map((p) => ({ ...p, label: `${p.label} · ${p.value}` }))));
   }
 
   /* ------------------------------------------------------------------ */

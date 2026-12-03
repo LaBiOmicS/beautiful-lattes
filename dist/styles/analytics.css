@@ -20,14 +20,14 @@
 /* ------------------------------ Cabeçalho ------------------------------ */
 
 .ld-analytics-head {
-  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 20px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px;
   margin-bottom: 16px; border-bottom: 1px solid var(--ld-border); padding-bottom: 10px;
 }
 .ld-analytics-head .ld-h2 { border: 0; margin: 0; padding: 0; }
 .ld-window-wrap { display: flex; align-items: center; gap: 10px; font-family: var(--ld-font-ui); }
 .ld-window { margin: 0; }
 .ld-app .ld-window button { padding: 4px 12px; font-size: 12.5px; }
-.ld-window-range { font-family: var(--ld-font-mono); font-size: 12px; color: var(--ld-faint); }
+.ld-window-range { font-family: var(--ld-font-ui); font-size: 12px; font-weight: 500; color: var(--ld-faint); font-variant-numeric: tabular-nums; }
 
 /* ------------------------------ Indicadores ---------------------------- */
 
@@ -103,7 +103,7 @@
 .ld-hbar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ld-text); }
 .ld-hbar-track { height: 12px; display: block; }
 .ld-hbar-fill { display: block; height: 12px; min-width: 3px; border-radius: 0 4px 4px 0; }
-.ld-hbar-val { text-align: right; font-family: var(--ld-font-mono); font-size: 12px; color: var(--ld-muted); font-variant-numeric: tabular-nums; }
+.ld-hbar-val { text-align: right; font-family: var(--ld-font-ui); font-size: 12px; font-weight: 500; color: var(--ld-muted); font-variant-numeric: tabular-nums; }
 
 /* ------------------------------ Barra segmentada ----------------------- */
 

@@ -21,6 +21,13 @@
     if (q.get("lm")) LD.lmEtiquetas = (seq) => V.etiquetasLM[seq] || null;
     if (q.get("fixo")) document.documentElement.classList.add("bl-fixo");
 
+    // @font-face só vale no documento (não dentro do Shadow DOM), como em styles/page.css.
+    if (V.fontes && !document.getElementById("bl-fontes")) {
+      const f = document.createElement("style");
+      f.id = "bl-fontes";
+      f.textContent = V.fontes;
+      document.head.append(f);
+    }
     const host = alvo || document.getElementById("app");
     const shadow = host.attachShadow({ mode: "open" });
     const estilo = document.createElement("style");

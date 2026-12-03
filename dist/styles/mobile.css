@@ -103,7 +103,7 @@
   /* Filtros da produção: busca em linha própria, selects lado a lado. */
   .ld-app .ld-filters { position: static; gap: 8px; }
   .ld-app .ld-input { flex: 1 1 100%; min-width: 0; padding: 8px 10px; font-size: 15px; } /* 15px+: iOS não dá zoom */
-  .ld-app .ld-filters .ld-select { flex: 1 1 40%; min-width: 0; padding: 7px 8px; }
+  .ld-app .ld-filters .ld-select { flex: 1 1 40%; min-width: 0; padding: 7px 26px 7px 8px; }
   .ld-app .ld-prod-count { margin-left: 0; }
 
   /* Tabelas largas rolam dentro do próprio bloco. */

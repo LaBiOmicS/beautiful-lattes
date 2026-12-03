@@ -2,6 +2,17 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem o `dist/manifest.json`.
 
+## [Não publicado]
+
+### Mudado
+- **Fontes próprias**: Inter e Source Serif 4 (SIL OFL 1.1) vêm com a extensão, e os temas ficam iguais em Windows, macOS e Linux, sem depender do que está instalado.
+- **Referências mais fáceis de ler** no Painel, Painel escuro e Moderno: título em seminegrito e, na ABNT, o periódico em itálico (destaque aceito pela NBR 6023), sem parede de negrito.
+- **Números na fonte da interface**: anos, contadores, etiquetas de JCR/WoS/Scopus e o período da Análise usam algarismos tabulares em vez de fonte monoespaçada; o DOI ficou discreto (cinza) e a etiqueta de JCR ganhou um destaque leve.
+- **Análise reorganizada**: "Posição de autoria" virou uma faixa larga com a contagem de cada posição na legenda; JCR fica ao lado dos periódicos e coautores ao lado das orientações, sem buracos na grade. O seletor de período ficou alinhado ao título.
+- Seletores (tema, referências, filtros) com seta própria, igual em todos os sistemas.
+- **Página do projeto**: mesma Inter da extensão e ícones desenhados no lugar de emojis (que mudavam de sistema para sistema ou nem apareciam).
+- Capturas da Chrome Web Store refeitas com a interface nova.
+
 ## [0.6.0] — 2026-12-03
 
 Versão alfa. Primeira versão publicada no GitHub.

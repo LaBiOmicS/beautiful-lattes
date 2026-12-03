@@ -65,6 +65,17 @@
       "matches": [
         "https://busca-cv-lattes.cnpq.br/*"
       ]
+    },
+    {
+      "resources": [
+        "fonts/inter-latin-wght-normal.woff2",
+        "fonts/inter-latin-wght-italic.woff2",
+        "fonts/source-serif-4-latin-wght-normal.woff2",
+        "fonts/source-serif-4-latin-wght-italic.woff2"
+      ],
+      "matches": [
+        "https://busca-cv-lattes.cnpq.br/*"
+      ]
     }
   ]
 }

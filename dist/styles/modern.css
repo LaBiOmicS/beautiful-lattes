@@ -6,8 +6,8 @@
 
 .ld-app[data-theme="painel"],
 .ld-app[data-theme="painel-escuro"] {
-  --ld-font-body: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
-  --ld-font-head: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --ld-font-body: "BL Inter", Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --ld-font-head: "BL Inter", Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
   --ld-size: 14.5px;
   --ld-lh: 1.55;
   --ld-h1: 1.75rem;
@@ -104,6 +104,10 @@
 .ld-app:is([data-theme="painel"], [data-theme="painel-escuro"]) .ld-filters { background: var(--ld-surface); top: 56px; }
 .ld-app:is([data-theme="painel"], [data-theme="painel-escuro"]) .ld-count { background: color-mix(in srgb, var(--ld-text) 7%, transparent); }
 .ld-app:is([data-theme="painel"], [data-theme="painel-escuro"]) .ld-title { font-weight: 600; }
+/* Painel e Moderno destacam o título (seminegrito) para a lista ser lida de relance; na ABNT o
+   periódico vai em itálico em vez de negrito (a NBR 6023 aceita negrito, itálico ou grifo,
+   desde que uniforme), para não formar uma parede de negrito. */
+.ld-app:is([data-theme="painel"], [data-theme="painel-escuro"], [data-theme="moderno"]) .ld-ref-abnt strong.ld-venue { font-weight: 500; font-style: italic; }
 .ld-app:is([data-theme="painel"], [data-theme="painel-escuro"]) .ld-ref { font-size: 14px; }
 .ld-app:is([data-theme="painel"], [data-theme="painel-escuro"]) .ld-tl-title,
 .ld-app:is([data-theme="painel"], [data-theme="painel-escuro"]) .ld-job-inst { font-size: 14.5px; }
@@ -136,8 +140,8 @@
   --ld-card-bg: #f8fafc;
   --ld-card-border: #eef2f6;
 
-  --ld-font-body: "Source Serif 4", Charter, Georgia, serif;
-  --ld-font-head: Inter, "Segoe UI", system-ui, sans-serif;
+  --ld-font-body: "BL Source Serif", "Source Serif 4", Charter, Georgia, serif;
+  --ld-font-head: "BL Inter", Inter, "Segoe UI", system-ui, sans-serif;
   --ld-size: 16px;
   --ld-h1: 3rem;
   --ld-h2: 1.4rem;

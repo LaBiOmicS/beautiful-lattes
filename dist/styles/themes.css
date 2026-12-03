@@ -43,8 +43,8 @@
   --ld-toolbar-bg: #22201c;
   --ld-toolbar-ink: #efe9dd;
 
-  --ld-font-head: "Source Serif 4", "Source Serif Pro", Charter, Georgia, serif;
-  --ld-font-ui: "Source Serif 4", Charter, Georgia, serif;
+  --ld-font-head: "BL Source Serif", "Source Serif 4", "Source Serif Pro", Charter, Georgia, serif;
+  --ld-font-ui: "BL Source Serif", "Source Serif 4", Charter, Georgia, serif;
   --ld-size: 17px;
   --ld-h1: 2.4rem;
   --ld-h2: 1.15rem;
@@ -69,7 +69,7 @@
 .ld-app[data-theme="classico"] .ld-item { border-bottom: 0; padding: 6px 0; }
 .ld-app[data-theme="classico"] .ld-year-col { font-family: var(--ld-font-body); font-size: 0.9em; }
 .ld-app[data-theme="classico"] .ld-tag { font-family: var(--ld-font-body); font-style: italic; background: transparent; padding: 0 3px; }
-.ld-app[data-theme="classico"] .ld-tag-metric { border: 0; font-style: normal; font-family: var(--ld-font-mono); }
+.ld-app[data-theme="classico"] .ld-tag-metric { border: 0; font-style: normal; font-family: var(--ld-font-ui); }
 .ld-app[data-theme="classico"] .ld-filters { background: var(--ld-bg); }
 
 /* ================================================================== */
@@ -93,8 +93,8 @@
   --ld-toolbar-bg: #ffffff;
   --ld-toolbar-ink: #111111;
 
-  --ld-font-body: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --ld-font-head: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ld-font-body: "BL Inter", Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ld-font-head: "BL Inter", Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --ld-size: 15px;
   --ld-lh: 1.55;
   --ld-h1: 2.9rem;
@@ -170,7 +170,7 @@
   --ld-toolbar-bg: #0d1117;
   --ld-toolbar-ink: #d7dde5;
 
-  --ld-font-body: Inter, "Segoe UI", system-ui, sans-serif;
+  --ld-font-body: "BL Inter", Inter, "Segoe UI", system-ui, sans-serif;
   --ld-size: 15.5px;
   color-scheme: dark;
   --ld-s1: #338ced;
@@ -209,7 +209,7 @@
   --ld-toolbar-bg: #2f4b7c;
   --ld-toolbar-ink: #ffffff;
 
-  --ld-font-body: "Source Serif 4", Charter, Georgia, serif;
+  --ld-font-body: "BL Source Serif", "Source Serif 4", Charter, Georgia, serif;
   --ld-size: 13.5px;
   --ld-small: 0.92em;
   --ld-lh: 1.42;
