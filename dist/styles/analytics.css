@@ -1,0 +1,152 @@
+/* Beautiful Lattes — painel de análise (indicadores, cartões, gráficos, tooltip). */
+
+.ld-app {
+  /* Séries categóricas em ordem fixa — paleta validada (CVD ΔE >= 11 entre vizinhas). */
+  --ld-s1: #257de0;
+  --ld-s2: #f47230;
+  --ld-s3: #00b894;
+  --ld-s4: #f2a600;
+  --ld-on-s: #ffffff;      /* texto dentro de s1..s3 */
+  --ld-on-s4: #0b0b0b;     /* texto dentro de s4 (amarelo) */
+  --ld-gridline: #e7e7e7;
+  --ld-axisline: #c2c2c2;
+  --ld-tip-bg: #191919;
+  --ld-tip-ink: #f5f5f5;
+  --ld-card-bg: var(--ld-surface);
+  --ld-card-border: var(--ld-border);
+  --ld-card-radius: var(--ld-radius);
+}
+
+/* ------------------------------ Cabeçalho ------------------------------ */
+
+.ld-analytics-head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 20px;
+  margin-bottom: 16px; border-bottom: 1px solid var(--ld-border); padding-bottom: 10px;
+}
+.ld-analytics-head .ld-h2 { border: 0; margin: 0; padding: 0; }
+.ld-window-wrap { display: flex; align-items: center; gap: 10px; font-family: var(--ld-font-ui); }
+.ld-window { margin: 0; }
+.ld-app .ld-window button { padding: 4px 12px; font-size: 12.5px; }
+.ld-window-range { font-family: var(--ld-font-mono); font-size: 12px; color: var(--ld-faint); }
+
+/* ------------------------------ Indicadores ---------------------------- */
+
+/* 4 colunas (8 indicadores = 4 + 4) ou 2 em espaços estreitos, para não sobrar cartão órfão. */
+.ld-section-analytics { container-type: inline-size; }
+.ld-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+@container (min-width: 720px) { .ld-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ld-kpi {
+  background: var(--ld-card-bg); border: 1px solid var(--ld-card-border); border-radius: var(--ld-card-radius);
+  padding: 14px 16px 12px; font-family: var(--ld-font-ui); min-width: 0;
+}
+.ld-kpi-label { font-size: 12.5px; color: var(--ld-muted); font-weight: 500; }
+.ld-kpi-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-top: 4px; }
+.ld-kpi-value { font-size: 28px; line-height: 1.1; font-weight: 650; color: var(--ld-text); letter-spacing: -0.02em; }
+.ld-kpi-sub { font-size: 11.5px; color: var(--ld-faint); margin-top: 6px; line-height: 1.35; }
+.ld-spark { flex: none; overflow: visible; }
+.ld-spark-line { fill: none; stroke: var(--ld-s1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.ld-spark-area { fill: var(--ld-s1); opacity: 0.1; }
+.ld-spark-dot { fill: var(--ld-s1); stroke: var(--ld-card-bg); stroke-width: 2; }
+
+/* ------------------------------ Cartões -------------------------------- */
+
+.ld-bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+.ld-span-12 { grid-column: span 12; }
+.ld-span-6 { grid-column: span 6; }
+.ld-span-4 { grid-column: span 4; }
+@media (max-width: 1100px) { .ld-span-6, .ld-span-4 { grid-column: span 12; } }
+
+.ld-card {
+  background: var(--ld-card-bg); border: 1px solid var(--ld-card-border); border-radius: var(--ld-card-radius);
+  padding: 16px 18px 14px; min-width: 0; font-family: var(--ld-font-ui);
+}
+.ld-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.ld-card-title { margin: 0; font-family: var(--ld-font-ui); font-size: 14px; font-weight: 600; color: var(--ld-text); }
+.ld-card-sub { margin: 2px 0 0 !important; font-size: 12px; color: var(--ld-muted); }
+.ld-app .ld-card-toggle {
+  flex: none; cursor: pointer; font-family: var(--ld-font-ui); font-size: 11.5px; color: var(--ld-muted);
+  background: transparent; border: 1px solid var(--ld-border); border-radius: 6px; padding: 2px 9px;
+}
+.ld-card-toggle:hover { color: var(--ld-text); border-color: var(--ld-faint); }
+.ld-card-empty { color: var(--ld-faint); font-size: 13px; font-style: italic; margin: 8px 0; }
+.ld-card-table { max-height: 320px; overflow: auto; }
+.ld-table-data { width: 100%; min-width: 0; font-size: 12.5px; }
+.ld-table-data td.ld-num, .ld-table-data th.ld-num { text-align: right; padding-right: 4px; }
+.ld-card [hidden] { display: none !important; }
+
+/* ------------------------------ SVG ------------------------------------ */
+
+.ld-viz { width: 100%; position: relative; }
+.ld-svg { display: block; overflow: visible; font-family: var(--ld-font-ui); }
+.ld-svg .ld-grid { stroke: var(--ld-gridline); stroke-width: 1; shape-rendering: crispEdges; }
+.ld-svg .ld-axis { stroke: var(--ld-axisline); stroke-width: 1; shape-rendering: crispEdges; }
+.ld-svg .ld-tick { fill: var(--ld-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.ld-svg .ld-vlabel { fill: var(--ld-text); font-size: 11px; font-weight: 600; }
+.ld-svg .ld-hit { fill: transparent; }
+.ld-col { outline: none; }
+.ld-col.is-clickable { cursor: pointer; }
+.ld-col:hover .ld-hit, .ld-col:focus .ld-hit { fill: color-mix(in srgb, var(--ld-text) 6%, transparent); }
+.ld-col:focus-visible .ld-hit { stroke: var(--ld-accent); stroke-width: 1.5; }
+
+.ld-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-family: var(--ld-font-ui); font-size: 12px; color: var(--ld-muted); }
+.ld-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+/* ------------------------------ Barras ranqueadas ---------------------- */
+
+.ld-hbars { list-style: none; margin: 0; padding: 0; }
+.ld-hbar {
+  display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 1fr) 2.6em; align-items: center; gap: 10px;
+  padding: 4px 6px; margin: 0 -6px; border-radius: 6px; font-size: 12.5px; outline: none;
+}
+.ld-hbar.is-clickable { cursor: pointer; }
+.ld-hbar:hover, .ld-hbar:focus-visible { background: color-mix(in srgb, var(--ld-text) 5%, transparent); }
+.ld-hbar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ld-text); }
+.ld-hbar-track { height: 12px; display: block; }
+.ld-hbar-fill { display: block; height: 12px; min-width: 3px; border-radius: 0 4px 4px 0; }
+.ld-hbar-val { text-align: right; font-family: var(--ld-font-mono); font-size: 12px; color: var(--ld-muted); font-variant-numeric: tabular-nums; }
+
+/* ------------------------------ Barra segmentada ----------------------- */
+
+.ld-seg-bar { display: flex; gap: 2px; height: 28px; margin-top: 8px; }
+.ld-seg-part {
+  min-width: 4px; border-radius: 4px; display: flex; align-items: center; outline: none; flex-basis: 0;
+}
+.ld-seg-part:focus-visible { box-shadow: 0 0 0 2px var(--ld-card-bg), 0 0 0 4px var(--ld-accent); }
+.ld-seg-txt { padding-left: 8px; font-size: 12px; font-weight: 600; color: var(--ld-on-s); white-space: nowrap; visibility: hidden; }
+.ld-seg-part[data-c="--ld-s4"] .ld-seg-txt { color: var(--ld-on-s4); }
+
+/* ------------------------------ Linha do tempo ------------------------- */
+
+.ld-gantt { font-size: 12.5px; }
+.ld-gantt-axis, .ld-gantt-row { display: grid; grid-template-columns: minmax(0, 36%) minmax(0, 1fr); gap: 12px; align-items: center; }
+.ld-gantt-axis { height: 20px; color: var(--ld-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.ld-gantt-row { padding: 0 6px; margin: 0 -6px; border-radius: 6px; outline: none; }
+.ld-gantt-row:hover, .ld-gantt-row:focus-visible { background: color-mix(in srgb, var(--ld-text) 5%, transparent); }
+.ld-gantt-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ld-muted); }
+.ld-gantt-label.is-strong { color: var(--ld-text); font-weight: 600; }
+.ld-gantt-track { position: relative; height: 24px; display: block; }
+.ld-gantt-axis .ld-gantt-track { height: 20px; }
+.ld-gantt-tick { position: absolute; top: 2px; transform: translateX(-50%); white-space: nowrap; }
+.ld-gantt-tick:first-child { transform: none; }
+.ld-gantt-grid { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--ld-gridline); }
+.ld-gantt-bar { position: absolute; top: 7px; height: 10px; border-radius: 4px; min-width: 6px; }
+.ld-gantt-bar.is-open { border-radius: 4px 0 0 4px; }
+
+/* ------------------------------ Tooltip -------------------------------- */
+
+.ld-tip {
+  position: fixed; z-index: 1000; pointer-events: none; max-width: 340px;
+  background: var(--ld-tip-bg); color: var(--ld-tip-ink); border-radius: 8px; padding: 8px 11px;
+  font-family: var(--ld-font-ui); font-size: 12px; line-height: 1.45; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+.ld-tip strong { display: block; font-weight: 600; margin-bottom: 2px; }
+.ld-tip[hidden] { display: none; }
+
+/* ------------------------------ Impressão ------------------------------ */
+
+@media print {
+  .ld-card-toggle, .ld-window, .ld-tip { display: none !important; }
+  .ld-card, .ld-kpi { break-inside: avoid; }
+  .ld-bento { display: block; }
+  .ld-card { margin-bottom: 10px; }
+}

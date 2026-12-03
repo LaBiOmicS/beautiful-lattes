@@ -1,0 +1,113 @@
+/* Beautiful Lattes — estilos aplicados ao documento original (fora do Shadow DOM). */
+
+/* Esconde a interface original quando a extensão está ativa: só o que é da página (o app
+   Angular e o VLibras). Elementos de outras extensões no <body> (por exemplo, botões, janelas
+   e avisos da Lattes Metrics) continuam visíveis. */
+html.ld-active body > app-root,
+html.ld-active body > [vw],
+html.ld-active #vlibras-access-wrapper {
+  display: none !important;
+}
+/* Widget de acessibilidade do CNPq: é filho de <html> (não de <body>) e ficaria por cima da
+   interface. Seus ajustes valem para a página original; ele volta em "Ver original".
+   O próprio widget fixa "display: block !important" inline, por isso usamos visibility/opacity. */
+html.ld-active > #cnpq-a11y-host {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+html.ld-active,
+html.ld-active body {
+  background: #ffffff !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  /* "clip", e não "hidden": hidden em <html> e <body> torna o body um contêiner de rolagem
+     e quebra todo position: sticky (barra superior, lateral, abas do celular). */
+  overflow-x: clip;
+}
+
+#beautiful-lattes-host {
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+html:not(.ld-active) #beautiful-lattes-host {
+  display: none !important;
+}
+
+#beautiful-lattes-pill {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483000;
+  font: 600 13px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #fff;
+  background: #1c2b33;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 18px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+#beautiful-lattes-pill:hover { background: #0b6e75; }
+#beautiful-lattes-pill[hidden] { display: none; }
+
+@media print {
+  #beautiful-lattes-pill { display: none !important; }
+  html.ld-active, html.ld-active body { background: #fff !important; }
+  /* No papel só entra o currículo (styles/print.css): nada de avisos, botões ou mascotes
+     de outras extensões. */
+  html.ld-active body > *:not(#beautiful-lattes-host) { display: none !important; }
+}
+
+/* Folha A4 com margens de documento e número de página (onde o navegador suporta caixas de
+   margem de página; nos demais, só as margens). */
+@page {
+  size: A4;
+  margin: 18mm 17mm 20mm;
+  @bottom-right { content: counter(page) " / " counter(pages); font: 8pt Inter, Arial, sans-serif; color: #777; }
+}
+
+/* Lattes Metrics: o aviso "Atualizando dados..." dela é fixo no canto superior esquerdo e
+   cobriria a barra desta extensão; vai para o canto inferior, acima do "voltar ao topo". */
+html.ld-active #lattes-metrics-loader {
+  top: auto !important;
+  bottom: 70px !important;
+  left: 18px !important;
+}
+
+/* Painel da Lattes Metrics adotado pela interface (fica no light DOM, dentro do host, e aparece
+   por <slot>; por isso as regras ficam aqui, no documento). A barra do relatório é uma linha
+   flex sem quebra: com pouco espaço, os botões de texto (Auto-Save, Salvar, View DB)
+   espremiam o rótulo em duas linhas e estouravam a altura de 30 px. Aqui o título e os grupos
+   de botões quebram de linha inteiros, e cada botão mantém o rótulo numa linha só. */
+#beautiful-lattes-host > #annotation-alert-div > div:has(> h2[data-lm-mascote]) {
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+#beautiful-lattes-host > #annotation-alert-div > div:has(> h2[data-lm-mascote]) > h2 {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+#beautiful-lattes-host > #annotation-alert-div > div:has(> h2[data-lm-mascote]) > div {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-left: auto;
+}
+#beautiful-lattes-host #lm-db-tools-mount,
+#beautiful-lattes-host #lm-db-tools-mount > div {
+  flex-wrap: wrap;
+}
+/* Só na barra do relatório: nas janelas dela (Configurações etc.) os rótulos quebram. */
+#beautiful-lattes-host > #annotation-alert-div > div:has(> h2[data-lm-mascote]) :is(button, label) {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Janela da Lattes Metrics aberta: a página por trás não rola. */
+html.ld-active.ld-lm-aberto, html.ld-active.ld-lm-aberto body { overflow: hidden !important; }
+/* O painel traz margem e um filete duplo inline, feitos para a página original. */
+#beautiful-lattes-host > #annotation-alert-div {
+  margin: 0 !important; padding: 0 !important; border: 0 !important;
+  max-width: none !important; min-width: 0 !important; width: auto !important;
+}

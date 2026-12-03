@@ -1,0 +1,58 @@
+/* Beautiful Lattes — o Lattinho (easter egg). Cores derivadas do tema ativo. */
+
+.ld-app {
+  --ld-lt-paper: #ffffff;
+  --ld-lt-line: var(--ld-accent);
+  --ld-lt-fold: var(--ld-accent-soft);
+  --ld-lt-ink: #333333;
+}
+.ld-app:is([data-theme="noturno"], [data-theme="painel-escuro"]) {
+  --ld-lt-paper: #f3f5f8;
+  --ld-lt-fold: #dfe6f0;
+}
+
+.ld-lattinho {
+  position: fixed; right: 18px; bottom: 18px; z-index: 50;
+  display: flex; align-items: flex-end; gap: 4px;
+  font-family: var(--ld-font-ui); font-size: 13px; line-height: 1.45;
+  animation: ld-lt-entra 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.ld-lattinho.is-saindo { animation: ld-lt-sai 0.26s ease-in forwards; }
+
+.ld-lt-balao {
+  position: relative; max-width: 250px; margin-bottom: 64px;
+  padding: 12px 14px 10px;
+  color: var(--ld-text); background: var(--ld-surface);
+  border: 1px solid var(--ld-border); border-radius: 14px;
+  box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.28), 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+.ld-lt-balao::after {
+  content: ""; position: absolute; right: -7px; bottom: 18px; width: 12px; height: 12px;
+  background: var(--ld-surface); border-right: 1px solid var(--ld-border); border-top: 1px solid var(--ld-border);
+  transform: rotate(45deg);
+}
+.ld-lt-dica { margin: 0 0 8px !important; }
+.ld-lt-acoes { display: flex; flex-wrap: wrap; gap: 6px; }
+.ld-lt-acoes .ld-btn { font-size: 12px; padding: 3px 10px; }
+
+.ld-lt-boneco {
+  padding: 0; border: 0; background: none; cursor: pointer; line-height: 0;
+  animation: ld-lt-balanca 3s ease-in-out infinite; transform-origin: 50% 100%;
+}
+.ld-lt-boneco:hover { animation-duration: 1.2s; }
+.ld-lt-olhos { animation: ld-lt-pisca 4s infinite; transform-origin: 60px 70px; transform-box: view-box; }
+
+@keyframes ld-lt-balanca { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg) translateY(-3px); } }
+@keyframes ld-lt-pisca { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes ld-lt-entra { from { transform: translateY(170px); } to { transform: translateY(0); } }
+@keyframes ld-lt-sai { to { transform: translateY(170px); opacity: 0; } }
+
+@media (max-width: 640px) {
+  .ld-lattinho { right: 10px; bottom: 10px; }
+  .ld-lt-svg { width: 72px; height: 90px; }
+  .ld-lt-balao { max-width: 210px; margin-bottom: 48px; font-size: 12.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ld-lattinho, .ld-lattinho * { animation: none !important; }
+}
+@media print { .ld-lattinho { display: none !important; } }

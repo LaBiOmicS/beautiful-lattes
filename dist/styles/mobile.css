@@ -1,0 +1,132 @@
+/* Beautiful Lattes — layout móvel (telas de até 640px), comum a todos os temas.
+ *
+ * Carregado por último, depois dos temas, para valer sobre os ajustes de cada um.
+ * Cada tema mantém cores e tipografia; aqui muda só a organização da página:
+ *   - barra superior numa linha (rola com a página);
+ *   - menu de seções em abas roláveis, fixo no topo;
+ *   - ano acima da referência (a coluna do ano roubava largura do texto);
+ *   - botão "copiar" sempre visível (não há hover no toque);
+ *   - controles com alvo de toque maior.
+ * O limite de 640px deve casar com LD.MOBILE_MAX (src/themes.js).
+ */
+
+/* Abas de seções: existem só no layout móvel. */
+.ld-mnav { display: none; }
+
+@media (max-width: 640px) {
+  .ld-app { --ld-section-gap: 32px; --ld-gap: 18px; }
+
+  /* ---------------------------- Barra superior --------------------------- */
+  .ld-app .ld-toolbar {
+    position: static; flex-direction: row; align-items: center; gap: 10px;
+    padding: 8px 12px;
+  }
+  .ld-app .ld-brand > span:not(.ld-logo) { display: none; }
+  .ld-app .ld-tools {
+    display: flex; flex-wrap: nowrap; gap: 6px; min-width: 0;
+    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .ld-app .ld-tools::-webkit-scrollbar { display: none; }
+  .ld-app .ld-tools > * { flex: none; }
+  .ld-app .ld-tool > span { display: none; }      /* os selects têm aria-label */
+  .ld-app .ld-toolbar .ld-select, .ld-app .ld-toolbar .ld-btn { min-height: 34px; }
+
+  /* ------------------------- Abas de seções (fixas) ----------------------- */
+  .ld-app .ld-mnav {
+    display: block; position: sticky; top: 0; z-index: 9;
+    background: var(--ld-bg);
+    border-bottom: 1px solid var(--ld-border);
+    font-family: var(--ld-font-ui);
+  }
+  .ld-app .ld-mnav ul {
+    position: relative; /* referência de offsetLeft para centralizar a aba ativa */
+    display: flex; gap: 6px; margin: 0; padding: 8px 12px; list-style: none;
+    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+  .ld-app .ld-mnav ul::-webkit-scrollbar { display: none; }
+  .ld-app .ld-mnav li { flex: none; scroll-snap-align: start; }
+  .ld-app .ld-mnav button {
+    display: block; white-space: nowrap; cursor: pointer;
+    font-size: 13px; font-weight: 500; line-height: 1; color: var(--ld-muted);
+    background: var(--ld-surface); border: 1px solid var(--ld-border); border-radius: 999px;
+    padding: 8px 13px;
+  }
+  .ld-app .ld-mnav button.is-active {
+    color: var(--ld-accent); background: var(--ld-accent-soft); border-color: var(--ld-accent);
+  }
+  .ld-app .ld-section { scroll-margin-top: 58px; }
+
+  /* O menu da lateral/cabeçalho dá lugar às abas. */
+  .ld-app .ld-nav { display: none !important; }
+
+  /* -------------------------------- Página ------------------------------- */
+  .ld-app .ld-shell { display: block; padding: 16px 14px 36px; }
+  .ld-app .ld-side { display: none !important; }   /* só tinha o menu, que vira as abas */
+  .ld-app .ld-hero { padding: 16px 14px 0; }
+  .ld-app .ld-hero-inner { grid-template-columns: 1fr; gap: 16px; }
+  /* Perfil em grade: foto ao lado de nome, afiliação e cidade; ID e links na largura toda. */
+  .ld-app .ld-profile {
+    display: grid; grid-template-columns: var(--ld-photo) minmax(0, 1fr);
+    column-gap: 14px; row-gap: 2px; align-items: center;
+  }
+  .ld-app .ld-photo-wrap { grid-row: 1 / span 3; align-self: center; }
+  .ld-app .ld-profile-text { display: contents; }
+  .ld-app .ld-profile-text > :is(.ld-name, .ld-affil, .ld-local) { grid-column: 2; margin-top: 0; }
+  .ld-app .ld-profile-text > :is(.ld-ids, .ld-links) { grid-column: 1 / -1; }
+  .ld-app .ld-ids { flex-direction: row; flex-wrap: wrap; gap: 2px 12px; margin-top: 10px; }
+  .ld-app .ld-affil { font-size: 13px; }
+  .ld-app[data-theme] { --ld-photo: 72px; }
+  .ld-app .ld-name { font-size: 1.75rem; line-height: 1.12; }
+
+  /* Seções em cartão (Painel) com menos respiro lateral. */
+  .ld-app .ld-section:not(.ld-section-analytics) { padding-left: 14px; padding-right: 14px; }
+  .ld-app:is([data-theme="classico"], [data-theme="suico"], [data-theme="compacto"], [data-theme="moderno"], [data-theme="periodico"], [data-theme="noturno"]) .ld-section:not(.ld-section-analytics) {
+    padding-left: 0; padding-right: 0;
+  }
+  .ld-app[data-theme="periodico"] .ld-main { padding: 0; border: 0; background: transparent; }
+  .ld-app:is([data-theme="painel"], [data-theme="painel-escuro"]) .ld-hero-inner { padding: 16px; }
+
+  /* Suíço: título da seção acima do conteúdo (a grade de 2 colunas não cabe). */
+  .ld-app[data-theme="suico"] .ld-section { display: block; }
+  .ld-app[data-theme="suico"] .ld-section > .ld-h2 { position: static; flex-direction: row; margin-bottom: 12px; }
+
+  /* ------------------------------- Listas -------------------------------- */
+  .ld-app .ld-item { display: block; }
+  .ld-app .ld-year-col { display: block; padding: 0 0 2px; font-size: 12px; }
+  .ld-app .ld-pub .ld-item-body { padding-right: 0; }
+  .ld-app .ld-copy {
+    opacity: 1; top: var(--ld-item-gap); font-size: 11.5px; padding: 3px 9px;
+  }
+  .ld-app .ld-tl-item, .ld-app .ld-job-vinc li { grid-template-columns: 1fr; gap: 2px; }
+
+  /* Filtros da produção: busca em linha própria, selects lado a lado. */
+  .ld-app .ld-filters { position: static; gap: 8px; }
+  .ld-app .ld-input { flex: 1 1 100%; min-width: 0; padding: 8px 10px; font-size: 15px; } /* 15px+: iOS não dá zoom */
+  .ld-app .ld-filters .ld-select { flex: 1 1 40%; min-width: 0; padding: 7px 8px; }
+  .ld-app .ld-prod-count { margin-left: 0; }
+
+  /* Tabelas largas rolam dentro do próprio bloco. */
+  .ld-app .ld-table {
+    display: block; max-width: 100%; overflow-x: auto;
+  }
+
+  /* -------------------------------- Análise ------------------------------ */
+  .ld-app .ld-analytics-head { align-items: stretch; flex-direction: column; gap: 8px; }
+  .ld-app .ld-window-wrap { justify-content: space-between; }
+  .ld-app .ld-window { display: flex; flex: 1; }
+  .ld-app .ld-window button { flex: 1; padding: 7px 6px; white-space: nowrap; font-size: 12.5px; }
+  .ld-app .ld-window-range { white-space: nowrap; }
+  .ld-app .ld-kpis { gap: 8px; }
+  .ld-app .ld-kpi { padding: 11px 12px 10px; }
+  .ld-app .ld-bento { gap: 10px; }
+}
+
+/* Telas muito estreitas (≤ 360px): indicadores em coluna única. */
+@media (max-width: 360px) {
+  .ld-app .ld-kpis { grid-template-columns: 1fr; }
+}
+
+@media print {
+  .ld-mnav { display: none !important; }
+}

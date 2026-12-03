@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Se você usar o Beautiful Lattes no seu trabalho, cite a versão que usou como indicado abaixo."
+title: "Beautiful Lattes: o Currículo Lattes com design, análise e exportação"
+abstract: "Extensão para Google Chrome que redesenha os currículos da nova Plataforma Lattes em 8 temas, com layout para celular, painel de análise da produção, referências em ABNT, APA ou Vancouver, versão para impressão e exportação para PDF, LaTeX, BibTeX, RIS, CSL-JSON, CSV, JSON e XML, usando a API pública do CNPq. Versão alfa."
+version: 0.6.0
+date-released: 2026-12-03
+url: "https://labiomics.github.io/beautiful-lattes/"
+repository-code: "https://github.com/LaBiOmicS/beautiful-lattes"
+license: MIT
+type: software
+authors:
+  - name: "LaBiOmicS — Laboratório de Bioinformática e Ciências Ômicas, Universidade de Mogi das Cruzes"
+    website: "https://github.com/LaBiOmicS"
+keywords:
+  - curriculo-lattes
+  - cnpq
+  - curriculo
+  - bibtex
+  - zotero
+  - chrome-extension

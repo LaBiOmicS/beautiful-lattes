@@ -1,0 +1,13 @@
+# Pacotes gerados por tools/build_release.sh
+*.zip
+release/
+
+# Node
+node_modules/
+
+# Editores e sistema
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store

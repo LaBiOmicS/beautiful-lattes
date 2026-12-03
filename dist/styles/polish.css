@@ -1,0 +1,266 @@
+/* Beautiful Lattes — acabamento: foto, carregamento, detalhes de interação e o painel da
+ * Lattes Metrics. Carregado depois dos temas (e antes de mobile.css).
+ */
+
+/* ================================================================== */
+/* Foto                                                                 */
+/* ================================================================== */
+/* A foto do Lattes é um retrato pequeno (≈135×170 px). Exibida em 4:5, com o enquadramento
+   puxado para o rosto e largura de até ~108 px, quase sem ampliar. Cada tema muda só o
+   formato (cantos, círculo, moldura), por variáveis. */
+.ld-app {
+  --ld-photo: 108px;
+  --ld-photo-ratio: 4 / 5;
+  --ld-photo-radius: 14px;
+  --ld-photo-pad: 0px;
+  --ld-photo-frame: transparent;
+  --ld-photo-ring: color-mix(in srgb, var(--ld-text) 12%, transparent);
+}
+.ld-photo {
+  display: block; box-sizing: border-box;
+  width: var(--ld-photo); height: auto; aspect-ratio: var(--ld-photo-ratio);
+  object-fit: cover; object-position: 50% 22%;
+  padding: var(--ld-photo-pad); background: var(--ld-photo-frame);
+  border-radius: var(--ld-photo-radius);
+  box-shadow: 0 0 0 1px var(--ld-photo-ring), 0 10px 24px -14px rgba(0, 0, 0, 0.45);
+  opacity: 0; transition: opacity 0.35s ease;
+}
+.ld-photo.is-loaded, .ld-photo-initials { opacity: 1; }
+.ld-photo-initials {
+  display: grid; place-items: center;
+  font-family: var(--ld-font-head); font-weight: 700; font-size: calc(var(--ld-photo) * 0.34);
+  letter-spacing: 0.02em; color: var(--ld-accent); background: var(--ld-accent-soft);
+}
+
+/* Painel / Painel escuro: retrato de cantos suaves, como um cartão. */
+.ld-app:is([data-theme="painel"], [data-theme="painel-escuro"]) { --ld-photo: 96px; --ld-photo-radius: 16px; }
+/* Moderno: retrato editorial um pouco maior. */
+.ld-app[data-theme="moderno"] { --ld-photo: 112px; --ld-photo-radius: 18px; }
+/* Clássico: foto 3×4 com moldura de papel, como num currículo impresso. */
+.ld-app[data-theme="classico"] {
+  --ld-photo: 100px; --ld-photo-ratio: 3 / 4; --ld-photo-radius: 2px;
+  --ld-photo-pad: 4px; --ld-photo-frame: #fffdf8; --ld-photo-ring: #d8d0c0;
+}
+/* Suíço: retângulo seco, cores originais. */
+.ld-app[data-theme="suico"] { --ld-photo: 100px; --ld-photo-radius: 0; --ld-photo-ring: transparent; }
+.ld-app[data-theme="suico"] .ld-photo { box-shadow: none; }
+/* Periódico e Noturno: círculo centrado no rosto, com anel na cor do tema. */
+.ld-app:is([data-theme="periodico"], [data-theme="noturno"]) {
+  --ld-photo: 112px; --ld-photo-ratio: 1; --ld-photo-radius: 50%;
+  --ld-photo-pad: 3px; --ld-photo-frame: var(--ld-surface); --ld-photo-ring: var(--ld-accent);
+}
+.ld-app:is([data-theme="periodico"], [data-theme="noturno"]) .ld-photo { object-position: 50% 18%; }
+/* Compacto: miniatura circular. */
+.ld-app[data-theme="compacto"] { --ld-photo: 64px; --ld-photo-ratio: 1; --ld-photo-radius: 50%; }
+.ld-app[data-theme="compacto"] .ld-photo { object-position: 50% 18%; }
+
+/* ================================================================== */
+/* Carregamento (esqueleto)                                             */
+/* ================================================================== */
+.ld-skeleton { min-height: 100vh; }
+.ld-sk {
+  display: block; height: 12px; margin: 0 0 10px; border-radius: 6px;
+  background: linear-gradient(90deg, var(--ld-border) 0%, color-mix(in srgb, var(--ld-border) 40%, var(--ld-surface)) 50%, var(--ld-border) 100%);
+  background-size: 200% 100%;
+  animation: ld-sk-brilho 1.3s ease-in-out infinite;
+}
+.ld-sk-photo { width: var(--ld-photo); aspect-ratio: var(--ld-photo-ratio); height: auto; border-radius: var(--ld-photo-radius); margin: 0; }
+.ld-sk-h1 { height: 26px; margin-bottom: 14px; }
+.ld-sk-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 6px 0 16px; }
+.ld-sk-tile { height: 86px; margin: 0; border-radius: var(--ld-radius); }
+.ld-sk-chart { height: 220px; border-radius: var(--ld-radius); margin-bottom: 22px; }
+.ld-sk-line { height: 14px; margin-bottom: 14px; }
+.ld-sk-msg { font-family: var(--ld-font-ui); font-size: 13.5px; color: var(--ld-muted); margin: 0 0 14px !important; }
+@keyframes ld-sk-brilho { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+/* ================================================================== */
+/* Detalhes de interação                                                */
+/* ================================================================== */
+.ld-app { transition: background-color 0.25s ease, color 0.25s ease; }
+.ld-app ::selection { background: color-mix(in srgb, var(--ld-accent) 26%, transparent); }
+
+/* Item de lista: realce discreto ao passar o mouse (ajuda a ler referências longas). */
+@media (hover: hover) {
+  .ld-app .ld-item { transition: background-color 0.15s ease; border-radius: 6px; }
+  .ld-app .ld-item:hover { background: color-mix(in srgb, var(--ld-accent-soft) 45%, transparent); }
+}
+
+/* Botões e chips: resposta ao toque/clique. */
+.ld-app :is(.ld-btn, .ld-chip, .ld-nav button, .ld-mnav button, .ld-seg button) { transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.1s; }
+.ld-app :is(.ld-btn, .ld-chip, .ld-mnav button):active { transform: translateY(1px); }
+
+/* Voltar ao topo. */
+.ld-totop {
+  position: fixed; left: 18px; bottom: 18px; z-index: 40;
+  width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  font: 600 18px/1 var(--ld-font-ui); color: var(--ld-accent);
+  background: var(--ld-surface); border: 1px solid var(--ld-border);
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.35);
+  opacity: 0; transform: translateY(12px); pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s, border-color 0.15s;
+}
+.ld-totop.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.ld-totop:hover { border-color: var(--ld-accent); }
+
+/* ================================================================== */
+/* Lattes Metrics (painel de outra extensão, via <slot>)                */
+/* ================================================================== */
+/* O painel traz o próprio visual (claro); a moldura o apresenta como um cartão e garante
+   fundo claro também nos temas escuros. */
+/* Aviso: cartão na largura do cabeçalho, logo abaixo dele, com as mesmas bordas. */
+.ld-lm-band { max-width: var(--ld-maxw); margin: 0 auto; padding: 18px 28px 0; }
+.ld-lm-band:has(> .ld-lm-banner[hidden]) { display: none; }
+.ld-lm-banner {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 14px 12px 12px;
+  font-family: var(--ld-font-ui); color: var(--ld-text);
+  background: color-mix(in srgb, var(--ld-accent-soft) 70%, var(--ld-surface));
+  border: 1px solid color-mix(in srgb, var(--ld-accent) 22%, var(--ld-border));
+  border-radius: max(var(--ld-radius), 10px);
+}
+.ld-lm-banner[hidden] { display: none !important; }
+.ld-lm-mark {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px;
+  color: var(--ld-accent-ink); background: var(--ld-accent); border-radius: max(calc(var(--ld-radius) - 2px), 8px);
+}
+.ld-lm-titles { flex: 1; min-width: 0; }
+.ld-lm-titles > * { margin: 0 !important; }
+.ld-lm-banner-t { font-weight: 650; font-size: 14.5px; line-height: 1.3; }
+.ld-lm-titles p:not(.ld-lm-banner-t) { font-size: 12.5px; line-height: 1.4; color: var(--ld-muted); }
+.ld-app .ld-lm-banner .ld-lm-open {
+  flex: none; font-weight: 600; white-space: nowrap;
+  color: var(--ld-accent-ink); background: var(--ld-accent); border-color: var(--ld-accent);
+}
+.ld-app .ld-lm-banner .ld-lm-open:hover { background: color-mix(in srgb, var(--ld-accent) 86%, #000); }
+
+/* Janela: larga, centralizada e igual em todos os temas (só a barra segue as cores do tema). */
+.ld-lm-modal {
+  position: fixed; inset: 0; z-index: 80;
+  display: grid; place-items: center; padding: 24px;
+  visibility: hidden; opacity: 0; pointer-events: none;
+  transition: opacity 0.18s ease, visibility 0s linear 0.18s;
+}
+.ld-lm-modal.is-open { visibility: visible; opacity: 1; pointer-events: auto; transition: opacity 0.18s ease; }
+.ld-lm-backdrop { position: absolute; inset: 0; background: rgba(10, 14, 20, 0.55); backdrop-filter: blur(2px); }
+.ld-lm-window {
+  position: relative; display: flex; flex-direction: column;
+  width: min(1280px, 100%); height: min(100%, 1100px);
+  background: #ffffff; border-radius: 16px; overflow: hidden;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.08);
+  transform: translateY(10px) scale(0.985); transition: transform 0.2s ease;
+}
+/* Aberta, sem transform: um transform viraria o bloco de contenção dos elementos fixos do
+   painel (as janelas de configurações e relatórios da Lattes Metrics ficam dentro dele). */
+.ld-lm-modal.is-open .ld-lm-window { transform: none; }
+.ld-lm-head {
+  flex: none; display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px 12px 16px; font-family: var(--ld-font-ui);
+  color: var(--ld-text); background: var(--ld-surface); border-bottom: 1px solid var(--ld-border);
+}
+.ld-lm-head h2 { font: 650 16px/1.25 var(--ld-font-ui); letter-spacing: 0; text-transform: none; color: inherit; border: 0; padding: 0; }
+.ld-lm-head h2::before, .ld-lm-head h2::after { display: none !important; }
+.ld-lm-head .ld-lm-mark { width: 34px; height: 34px; }
+.ld-lm-close {
+  flex: none; width: 36px; height: 36px; display: grid; place-items: center; cursor: pointer;
+  font: 500 16px/1 var(--ld-font-ui); color: var(--ld-muted);
+  background: transparent; border: 1px solid var(--ld-border); border-radius: 10px;
+}
+.ld-lm-close:hover { color: var(--ld-text); border-color: var(--ld-accent); }
+.ld-lm-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; background: #ffffff; }
+.ld-lm-frame {
+  color-scheme: light; accent-color: auto; caret-color: auto;
+  color: #1b2533; background: #ffffff;
+  font: 400 14px/1.5 Rawline, Raleway, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; /* a fonte do Lattes */
+  font-variant: normal; font-feature-settings: normal; font-variation-settings: normal;
+  letter-spacing: normal; word-spacing: normal; text-transform: none; text-align: left;
+  text-indent: 0; text-shadow: none; white-space: normal; hyphens: manual; text-wrap: wrap;
+  -webkit-font-smoothing: auto; forced-color-adjust: auto;
+  padding: 18px 22px 28px; overflow-x: auto;
+}
+
+@media (max-width: 640px) {
+  .ld-sk-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ld-totop { left: 12px; bottom: 12px; width: 38px; height: 38px; }
+  .ld-lm-band { padding: 12px 14px 0; }
+  .ld-lm-banner { flex-wrap: wrap; }
+  .ld-app .ld-lm-banner .ld-lm-open { width: 100%; }
+  .ld-lm-modal { padding: 0; }
+  .ld-lm-window { width: 100%; height: 100%; border-radius: 0; }
+  .ld-lm-frame { padding: 12px 12px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ld-sk { animation: none; }
+  .ld-app, .ld-photo, .ld-totop, .ld-lm-modal, .ld-lm-window { transition: none; }
+}
+@media print {
+  .ld-totop, .ld-lm-band, .ld-lm-modal { display: none !important; }
+}
+
+/* ================================================================== */
+/* Menu "Exportar"                                                      */
+/* ================================================================== */
+.ld-menu { position: relative; }
+.ld-menu > summary { list-style: none; cursor: pointer; user-select: none; display: inline-flex; align-items: center; gap: 6px; }
+.ld-menu > summary::-webkit-details-marker { display: none; }
+.ld-menu > summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); opacity: 0.7; }
+.ld-menu[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+.ld-menu-panel {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 60;
+  width: 330px; max-height: min(78vh, 640px); overflow: auto;
+  padding: 8px; color: var(--ld-text); background: var(--ld-surface);
+  border: 1px solid var(--ld-border); border-radius: 12px;
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.06);
+  font-family: var(--ld-font-ui); font-size: 13px; text-align: left;
+  animation: ld-menu-in 0.14s ease-out;
+}
+@keyframes ld-menu-in { from { opacity: 0; transform: translateY(-4px); } }
+.ld-menu-group {
+  margin: 10px 8px 4px !important; font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--ld-faint);
+}
+.ld-menu-group:first-child { margin-top: 4px !important; }
+.ld-menu-item {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px; width: 100%;
+  padding: 7px 10px; border: 0; border-radius: 8px; background: none; color: var(--ld-text); cursor: pointer; text-align: left;
+}
+.ld-menu-item:hover, .ld-menu-item:focus-visible { background: var(--ld-accent-soft); }
+.ld-menu-label { font-weight: 600; font-size: 13px; }
+.ld-menu-hint { font-size: 11.5px; color: var(--ld-muted); }
+.ld-menu-scope { margin: 2px 8px 6px !important; display: flex; }
+.ld-menu-scope button { flex: 1; padding: 5px 8px; font-size: 12px; }
+.ld-menu-scope button[aria-pressed="true"] { background: var(--ld-accent); color: var(--ld-accent-ink); }
+.ld-menu-scope button:disabled { opacity: 0.45; cursor: not-allowed; }
+.ld-menu-status:empty { display: none; }
+.ld-menu-status { margin: 6px 8px 0 !important; font-size: 12px; color: var(--ld-accent); }
+.ld-menu-note {
+  margin: 8px 8px 4px !important; padding-top: 8px; border-top: 1px solid var(--ld-border);
+  font-size: 11.5px; line-height: 1.45; color: var(--ld-muted);
+}
+
+@media (max-width: 640px) {
+  .ld-menu-panel {
+    position: fixed; left: 8px; right: 8px; top: 54px; width: auto; max-height: calc(100vh - 70px);
+  }
+}
+
+/* ================================================================== */
+/* Etiquetas da Lattes Metrics nos artigos                              */
+/* ================================================================== */
+/* Cores vêm da Lattes Metrics (faixas de JCR, estratos Qualis, quartis), como na página
+   original; a forma segue a das nossas etiquetas. */
+.ld-lm-tags { display: contents; }
+.ld-lm-tag {
+  display: inline-block; vertical-align: 1px;
+  padding: 1px 7px; border-radius: 5px;
+  font: 600 11px/1.55 var(--ld-font-ui); letter-spacing: 0.01em;
+  color: #fff; white-space: nowrap; cursor: default;
+}
+.ld-lm-tag.is-texto { padding: 1px 2px; background: none; }
+.ld-lm-tag.is-autoria { font-weight: 500 !important; }
+.ld-lm-tag b { font-weight: 700; }
+/* O JCR da Lattes Metrics (colorido pela faixa) substitui o nosso. */
+.ld-badges:has(> .ld-lm-tags > *) > .ld-tag-jcr { display: none; }
+.ld-badges.is-so-lm:has(> .ld-lm-tags:empty) { display: none; }
+/* Temas escuros: as etiquetas só de texto (Sem JCR, autoria) usam o cinza do tema. */
+.ld-app:is([data-theme="painel-escuro"], [data-theme="noturno"]) .ld-lm-tag.is-texto { color: var(--ld-muted) !important; }

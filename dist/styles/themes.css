@@ -1,0 +1,253 @@
+/* Beautiful Lattes — temas. Cada tema ajusta variáveis e, quando preciso, o layout. */
+
+/* ================================================================== */
+/* Layout "cabeçalho" compartilhado (temas de coluna única)            */
+/* ================================================================== */
+
+.ld-app:is([data-theme="classico"], [data-theme="suico"], [data-theme="compacto"], [data-theme="moderno"]) .ld-shell {
+  display: block; padding-top: 20px;
+}
+/* A "lateral" vira a linha de seções logo abaixo do cabeçalho. */
+.ld-app:is([data-theme="classico"], [data-theme="suico"], [data-theme="compacto"], [data-theme="moderno"]) .ld-side {
+  position: static; max-height: none; overflow: visible; display: block;
+  margin-bottom: 32px;
+}
+.ld-app:is([data-theme="classico"], [data-theme="suico"], [data-theme="compacto"], [data-theme="moderno"]) .ld-nav ul {
+  display: flex; flex-wrap: wrap; gap: 2px 4px; border: 0; padding-top: 10px; border-top: 1px solid var(--ld-border);
+}
+.ld-app:is([data-theme="classico"], [data-theme="suico"], [data-theme="compacto"], [data-theme="moderno"]) .ld-nav button {
+  border: 0; margin: 0; padding: 2px 8px; border-radius: 4px; width: auto;
+}
+.ld-app:is([data-theme="classico"], [data-theme="suico"], [data-theme="compacto"], [data-theme="moderno"]) .ld-nav button.is-active {
+  background: var(--ld-accent-soft);
+}
+
+/* ================================================================== */
+/* Clássico — serifado, inspirado em currículos LaTeX                   */
+/* ================================================================== */
+
+.ld-app[data-theme="classico"] {
+  --ld-bg: #fbfaf6;
+  --ld-surface: #fffefb;
+  --ld-text: #22201c;
+  --ld-muted: #5f5a52;
+  --ld-faint: #8f887c;
+  --ld-border: #e5e0d5;
+  --ld-accent: #7a1f2b;
+  --ld-accent-soft: #f3e6e3;
+  --ld-link: #7a1f2b;
+  --ld-self: #22201c;
+  --ld-c1: #7a1f2b;
+  --ld-c2: #c69a8f;
+  --ld-c3: #8c8c6a;
+  --ld-toolbar-bg: #22201c;
+  --ld-toolbar-ink: #efe9dd;
+
+  --ld-font-head: "Source Serif 4", "Source Serif Pro", Charter, Georgia, serif;
+  --ld-font-ui: "Source Serif 4", Charter, Georgia, serif;
+  --ld-size: 17px;
+  --ld-h1: 2.4rem;
+  --ld-h2: 1.15rem;
+  --ld-h2-transform: none;
+  --ld-h2-spacing: 0.06em;
+  --ld-maxw: 920px;
+  --ld-radius: 2px;
+  --ld-photo: 112px;
+  font-feature-settings: "kern", "liga", "onum";
+}
+.ld-app[data-theme="classico"] .ld-name { font-weight: 600; letter-spacing: -0.01em; }
+.ld-app[data-theme="classico"] .ld-h2 {
+  font-variant: small-caps; font-weight: 600; font-size: 1.35rem; color: var(--ld-accent);
+  border-bottom: 0; padding-bottom: 0; display: grid; grid-template-columns: auto auto 1fr; align-items: center;
+}
+.ld-app[data-theme="classico"] .ld-h2::after { content: ""; height: 1px; background: var(--ld-accent); opacity: 0.35; margin-left: 6px; }
+.ld-app[data-theme="classico"] .ld-count { background: transparent; color: var(--ld-faint); font-variant: normal; }
+.ld-app[data-theme="classico"] .ld-tile { background: transparent; border: 0; border-left: 2px solid var(--ld-accent); border-radius: 0; padding: 2px 12px; }
+.ld-app[data-theme="classico"] .ld-tile-n { font-weight: 600; }
+.ld-app[data-theme="classico"] .ld-chart-box { background: transparent; border: 0; padding: 0; }
+.ld-app[data-theme="classico"] .ld-title { font-weight: 400; font-style: italic; }
+.ld-app[data-theme="classico"] .ld-item { border-bottom: 0; padding: 6px 0; }
+.ld-app[data-theme="classico"] .ld-year-col { font-family: var(--ld-font-body); font-size: 0.9em; }
+.ld-app[data-theme="classico"] .ld-tag { font-family: var(--ld-font-body); font-style: italic; background: transparent; padding: 0 3px; }
+.ld-app[data-theme="classico"] .ld-tag-metric { border: 0; font-style: normal; font-family: var(--ld-font-mono); }
+.ld-app[data-theme="classico"] .ld-filters { background: var(--ld-bg); }
+
+/* ================================================================== */
+/* Suíço — sans-serif minimalista em grade tipográfica                  */
+/* ================================================================== */
+
+.ld-app[data-theme="suico"] {
+  --ld-bg: #ffffff;
+  --ld-surface: #ffffff;
+  --ld-text: #111111;
+  --ld-muted: #555555;
+  --ld-faint: #8c8c8c;
+  --ld-border: #e6e6e6;
+  --ld-accent: #e0362c;
+  --ld-accent-soft: #fdeceb;
+  --ld-link: #111111;
+  --ld-self: #e0362c;
+  --ld-c1: #111111;
+  --ld-c2: #9e9e9e;
+  --ld-c3: #e0362c;
+  --ld-toolbar-bg: #ffffff;
+  --ld-toolbar-ink: #111111;
+
+  --ld-font-body: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ld-font-head: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ld-size: 15px;
+  --ld-lh: 1.55;
+  --ld-h1: 2.9rem;
+  --ld-h2: 0.78rem;
+  --ld-h2-spacing: 0.14em;
+  --ld-maxw: 1160px;
+  --ld-radius: 0;
+  --ld-photo: 110px;
+}
+.ld-app[data-theme="suico"] a { text-decoration: underline; text-decoration-color: var(--ld-border); text-underline-offset: 3px; }
+.ld-app[data-theme="suico"] a:hover { text-decoration-color: var(--ld-accent); }
+.ld-app[data-theme="suico"] .ld-name { font-weight: 700; letter-spacing: -0.035em; line-height: 1; }
+.ld-app[data-theme="suico"] .ld-section {
+  display: grid; grid-template-columns: 210px minmax(0, 1fr); column-gap: 32px;
+  border-top: 2px solid var(--ld-text); padding-top: 14px;
+}
+.ld-app[data-theme="suico"] .ld-section > * { grid-column: 2; }
+.ld-app[data-theme="suico"] .ld-section > .ld-h2 {
+  grid-column: 1; grid-row: 1 / span 60; align-self: start; position: sticky; top: 60px;
+  border: 0; margin: 0; padding: 0; color: var(--ld-accent); flex-direction: column; gap: 6px;
+}
+.ld-app[data-theme="suico"] .ld-section > .ld-filters { grid-column: 2; }
+.ld-app[data-theme="suico"] .ld-count { background: transparent; padding: 0; color: var(--ld-faint); }
+.ld-app[data-theme="suico"] .ld-tile { border: 0; border-top: 1px solid var(--ld-text); border-radius: 0; padding: 8px 0 0; }
+.ld-app[data-theme="suico"] .ld-tile-n { color: var(--ld-text); font-size: 2.2rem; letter-spacing: -0.03em; }
+.ld-app[data-theme="suico"] .ld-chart-box { border: 0; padding: 0; }
+.ld-app[data-theme="suico"] .ld-item { border-bottom: 1px solid var(--ld-border); }
+.ld-app[data-theme="suico"] .ld-author-link { text-decoration: none; }
+.ld-app[data-theme="suico"] .ld-tag { border-radius: 0; }
+.ld-app[data-theme="suico"] .ld-toolbar { border-bottom: 2px solid #111; }
+.ld-app[data-theme="suico"] .ld-logo { border-radius: 0; background: var(--ld-accent); }
+.ld-app[data-theme="suico"] .ld-btn, .ld-app[data-theme="suico"] .ld-input, .ld-app[data-theme="suico"] .ld-select { border-radius: 0; }
+@media (max-width: 960px) {
+  .ld-app[data-theme="suico"] .ld-section { display: block; }
+  .ld-app[data-theme="suico"] .ld-section > .ld-h2 { position: static; flex-direction: row; margin-bottom: 12px; }
+}
+
+/* ================================================================== */
+/* Periódico — barra lateral, estilo revista científica (padrão)        */
+/* ================================================================== */
+
+.ld-app[data-theme="periodico"] .ld-main {
+  background: var(--ld-surface); border: 1px solid var(--ld-border); border-radius: var(--ld-radius);
+  padding: 32px 40px;
+}
+.ld-app[data-theme="periodico"] .ld-filters { background: var(--ld-surface); }
+.ld-app[data-theme="periodico"] .ld-h2 { color: var(--ld-accent); border-bottom: 2px solid var(--ld-accent-soft); }
+.ld-app[data-theme="periodico"] .ld-tile { background: var(--ld-bg); border-color: transparent; }
+.ld-app[data-theme="periodico"] .ld-chart-box { background: var(--ld-bg); border-color: transparent; }
+@media (max-width: 960px) {
+  .ld-app[data-theme="periodico"] .ld-main { padding: 20px 16px; }
+}
+
+/* ================================================================== */
+/* Noturno — modo escuro                                                */
+/* ================================================================== */
+
+.ld-app[data-theme="noturno"] {
+  --ld-bg: #12161c;
+  --ld-surface: #181d25;
+  --ld-text: #e6e9ee;
+  --ld-muted: #a3acb9;
+  --ld-faint: #6f7a88;
+  --ld-border: #262d38;
+  --ld-accent: #7cc4ff;
+  --ld-accent-ink: #0d1117;
+  --ld-accent-soft: #1b2b3c;
+  --ld-link: #8fcbff;
+  --ld-self: #ffd28a;
+  --ld-c1: #7cc4ff;
+  --ld-c2: #3e6d93;
+  --ld-c3: #ffb86b;
+  --ld-toolbar-bg: #0d1117;
+  --ld-toolbar-ink: #d7dde5;
+
+  --ld-font-body: Inter, "Segoe UI", system-ui, sans-serif;
+  --ld-size: 15.5px;
+  color-scheme: dark;
+  --ld-s1: #338ced;
+  --ld-s2: #e76624;
+  --ld-s3: #00a888;
+  --ld-s4: #d28e05;
+  --ld-on-s4: #ffffff;
+  --ld-gridline: #262d38;
+  --ld-axisline: #3a4250;
+  --ld-tip-bg: #eef0f3;
+  --ld-tip-ink: #12161c;
+}
+.ld-app[data-theme="noturno"] .ld-chip { background: var(--ld-surface); }
+.ld-app[data-theme="noturno"] .ld-h2 { color: var(--ld-text); }
+.ld-app[data-theme="noturno"] .ld-tile-n { color: var(--ld-accent); }
+.ld-app[data-theme="noturno"] .ld-title { color: #f2f4f7; }
+
+/* ================================================================== */
+/* Compacto — denso, ideal para impressão                               */
+/* ================================================================== */
+
+.ld-app[data-theme="compacto"] {
+  --ld-bg: #ffffff;
+  --ld-surface: #ffffff;
+  --ld-text: #202020;
+  --ld-muted: #555b63;
+  --ld-faint: #8a9099;
+  --ld-border: #e4e6ea;
+  --ld-accent: #2f4b7c;
+  --ld-accent-soft: #e8edf6;
+  --ld-link: #2f4b7c;
+  --ld-self: #2f4b7c;
+  --ld-c1: #2f4b7c;
+  --ld-c2: #8fa3c7;
+  --ld-c3: #c9a25a;
+  --ld-toolbar-bg: #2f4b7c;
+  --ld-toolbar-ink: #ffffff;
+
+  --ld-font-body: "Source Serif 4", Charter, Georgia, serif;
+  --ld-size: 13.5px;
+  --ld-small: 0.92em;
+  --ld-lh: 1.42;
+  --ld-h1: 1.6rem;
+  --ld-h2: 0.82rem;
+  --ld-maxw: 1080px;
+  --ld-section-gap: 22px;
+  --ld-item-gap: 3px;
+  --ld-year-w: 2.9em;
+  --ld-photo: 72px;
+  --ld-radius: 4px;
+}
+.ld-app[data-theme="compacto"] .ld-hero { padding-top: 20px; }
+.ld-app[data-theme="compacto"] .ld-shell { padding-top: 14px; }
+.ld-app[data-theme="compacto"] .ld-side { margin-bottom: 18px; }
+.ld-app[data-theme="compacto"] .ld-h2 { margin-bottom: 8px; padding-bottom: 4px; background: var(--ld-accent-soft); padding: 4px 8px; border: 0; color: var(--ld-accent); }
+.ld-app[data-theme="compacto"] .ld-h3, .ld-app[data-theme="compacto"] .ld-cat { margin: 10px 0 4px; font-size: 0.95rem; }
+.ld-app[data-theme="compacto"] .ld-h4 { padding: 2px 0; font-size: 0.9rem; }
+.ld-app[data-theme="compacto"] .ld-item { border-bottom: 0; }
+.ld-app[data-theme="compacto"] .ld-tiles { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 6px; }
+.ld-app[data-theme="compacto"] .ld-tile { padding: 6px 8px; }
+.ld-app[data-theme="compacto"] .ld-tile-n { font-size: 1.2rem; }
+.ld-app[data-theme="compacto"] .ld-tl-item { padding: 4px 0; grid-template-columns: 7.5em minmax(0, 1fr); }
+.ld-app[data-theme="compacto"] .ld-job { padding: 6px 0; }
+.ld-app[data-theme="compacto"] .ld-badges { margin-top: 1px; }
+.ld-app[data-theme="compacto"] .ld-prose p { margin-bottom: 0.4em; }
+.ld-app[data-theme="compacto"] .ld-chart-box { padding: 8px 10px 4px; }
+
+/* Impressão: os temas escuros imprimem claros. */
+@media print {
+  .ld-app[data-theme="noturno"] {
+    --ld-bg: #fff; --ld-surface: #fff; --ld-text: #111; --ld-muted: #444; --ld-faint: #777; --ld-border: #ddd;
+    --ld-accent: #1f4e79; --ld-accent-soft: #eef3f8; --ld-link: #111; --ld-self: #111;
+  }
+  .ld-app[data-theme="periodico"] .ld-main { border: 0; padding: 0; }
+  .ld-app[data-theme="suico"] .ld-section > .ld-h2 { position: static; }
+}
+
+/* O painel de análise ocupa a largura toda no tema Suíço. */
+.ld-app[data-theme="suico"] .ld-section-analytics { display: block; }
+.ld-app[data-theme="suico"] .ld-analytics-head .ld-h2 { color: var(--ld-accent); }

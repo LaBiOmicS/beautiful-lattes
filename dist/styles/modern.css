@@ -1,0 +1,170 @@
+/* Beautiful Lattes — temas modernos orientados a dados: Painel, Painel escuro e Moderno. */
+
+/* ================================================================== */
+/* Painel (claro) e Painel escuro — barra lateral + seções em cartões   */
+/* ================================================================== */
+
+.ld-app[data-theme="painel"],
+.ld-app[data-theme="painel-escuro"] {
+  --ld-font-body: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --ld-font-head: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --ld-size: 14.5px;
+  --ld-lh: 1.55;
+  --ld-h1: 1.75rem;
+  --ld-h2: 1.08rem;
+  --ld-h2-transform: none;
+  --ld-h2-spacing: -0.005em;
+  --ld-radius: 14px;
+  --ld-maxw: 1440px;
+  --ld-side-w: 290px;
+  --ld-gap: 24px;
+  --ld-section-gap: 20px;
+  --ld-photo: 96px;
+  --ld-year-w: 3em;
+  font-feature-settings: "kern", "liga", "cv11";
+}
+
+.ld-app[data-theme="painel"] {
+  --ld-bg: #f3f4f7;
+  --ld-surface: #ffffff;
+  --ld-text: #15171c;
+  --ld-muted: #5a6170;
+  --ld-faint: #8a909b;
+  --ld-border: #e3e6eb;
+  --ld-accent: #4f46e5;
+  --ld-accent-ink: #ffffff;
+  --ld-accent-soft: #eef0ff;
+  --ld-link: #4338ca;
+  --ld-self: #4338ca;
+  --ld-toolbar-bg: #ffffff;
+  --ld-toolbar-ink: #15171c;
+}
+
+.ld-app[data-theme="painel-escuro"] {
+  color-scheme: dark;
+  --ld-bg: #0e1116;
+  --ld-surface: #161a21;
+  --ld-text: #e7e9ec;
+  --ld-muted: #a1a9b4;
+  --ld-faint: #6f7884;
+  --ld-border: #262c36;
+  --ld-accent: #8b93ff;
+  --ld-accent-ink: #0e1116;
+  --ld-accent-soft: #1f2340;
+  --ld-link: #a8aeff;
+  --ld-self: #c9ccff;
+  --ld-toolbar-bg: #0e1116;
+  --ld-toolbar-ink: #e7e9ec;
+  /* séries: os mesmos 4 matizes, degraus do modo escuro (validados na superfície #161a21) */
+  --ld-s1: #338ced;
+  --ld-s2: #e76624;
+  --ld-s3: #00a888;
+  --ld-s4: #d28e05;
+  --ld-on-s4: #ffffff;
+  --ld-gridline: #262c36;
+  --ld-axisline: #3a414d;
+  --ld-tip-bg: #eef0f3;
+  --ld-tip-ink: #15171c;
+}
+
+.ld-app:is([data-theme="painel"], [data-theme="painel-escuro"]) .ld-toolbar {
+  border-bottom: 1px solid var(--ld-border);
+  backdrop-filter: saturate(1.4) blur(8px);
+  background: color-mix(in srgb, var(--ld-toolbar-bg) 88%, transparent);
+}
+.ld-app:is([data-theme="painel"], [data-theme="painel-escuro"]) .ld-logo { border-radius: 7px; font-family: var(--ld-font-ui); font-size: 13px; }
+.ld-app:is([data-theme="painel"], [data-theme="painel-escuro"]) .ld-hero { padding-top: 24px; }
+.ld-app:is([data-theme="painel"], [data-theme="painel-escuro"]) .ld-shell { padding-top: 18px; }
+
+/* Cabeçalho como cartão largo (perfil à esquerda, citações à direita). */
+.ld-app:is([data-theme="painel"], [data-theme="painel-escuro"]) .ld-hero-inner {
+  background: var(--ld-surface); border: 1px solid var(--ld-border); border-radius: var(--ld-radius);
+  padding: 24px 28px;
+}
+/* Lateral: cartão só com o menu de seções (cabe inteiro na tela). */
+.ld-app:is([data-theme="painel"], [data-theme="painel-escuro"]) .ld-side {
+  top: 72px; max-height: calc(100vh - 92px);
+  background: var(--ld-surface); border: 1px solid var(--ld-border); border-radius: var(--ld-radius);
+  padding: 12px 10px;
+}
+.ld-app:is([data-theme="painel"], [data-theme="painel-escuro"]) .ld-name { letter-spacing: -0.025em; }
+.ld-app:is([data-theme="painel"], [data-theme="painel-escuro"]) .ld-nav ul { border-left: 0; }
+.ld-app:is([data-theme="painel"], [data-theme="painel-escuro"]) .ld-nav button {
+  border-left: 0; margin: 0; border-radius: 8px; padding: 6px 10px;
+}
+.ld-app:is([data-theme="painel"], [data-theme="painel-escuro"]) .ld-nav button.is-active { background: var(--ld-accent-soft); }
+
+/* Seções como cartões (o painel de análise já é composto de cartões) */
+.ld-app:is([data-theme="painel"], [data-theme="painel-escuro"]) .ld-section:not(.ld-section-analytics) {
+  background: var(--ld-surface); border: 1px solid var(--ld-border); border-radius: var(--ld-radius);
+  padding: 22px 26px;
+}
+.ld-app:is([data-theme="painel"], [data-theme="painel-escuro"]) .ld-h2 { border-bottom: 0; margin-bottom: 12px; padding-bottom: 0; }
+.ld-app:is([data-theme="painel"], [data-theme="painel-escuro"]) .ld-analytics-head { border-bottom: 0; padding-bottom: 0; }
+.ld-app:is([data-theme="painel"], [data-theme="painel-escuro"]) .ld-filters { background: var(--ld-surface); top: 56px; }
+.ld-app:is([data-theme="painel"], [data-theme="painel-escuro"]) .ld-count { background: color-mix(in srgb, var(--ld-text) 7%, transparent); }
+.ld-app:is([data-theme="painel"], [data-theme="painel-escuro"]) .ld-title { font-weight: 600; }
+.ld-app:is([data-theme="painel"], [data-theme="painel-escuro"]) .ld-ref { font-size: 14px; }
+.ld-app:is([data-theme="painel"], [data-theme="painel-escuro"]) .ld-tl-title,
+.ld-app:is([data-theme="painel"], [data-theme="painel-escuro"]) .ld-job-inst { font-size: 14.5px; }
+.ld-app[data-theme="painel"] .ld-card,
+.ld-app[data-theme="painel"] .ld-kpi { box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04); }
+.ld-app[data-theme="painel-escuro"] .ld-chip { background: var(--ld-surface); }
+
+@media (max-width: 960px) {
+  .ld-app:is([data-theme="painel"], [data-theme="painel-escuro"]) .ld-section:not(.ld-section-analytics) { padding: 18px 16px; }
+}
+
+/* ================================================================== */
+/* Moderno — coluna única, cabeçalho amplo, leitura arejada             */
+/* ================================================================== */
+
+.ld-app[data-theme="moderno"] {
+  --ld-bg: #ffffff;
+  --ld-surface: #ffffff;
+  --ld-text: #0f172a;
+  --ld-muted: #475569;
+  --ld-faint: #94a3b8;
+  --ld-border: #e2e8f0;
+  --ld-accent: #0f766e;
+  --ld-accent-ink: #ffffff;
+  --ld-accent-soft: #e6f4f2;
+  --ld-link: #0f766e;
+  --ld-self: #0f172a;
+  --ld-toolbar-bg: #ffffff;
+  --ld-toolbar-ink: #0f172a;
+  --ld-card-bg: #f8fafc;
+  --ld-card-border: #eef2f6;
+
+  --ld-font-body: "Source Serif 4", Charter, Georgia, serif;
+  --ld-font-head: Inter, "Segoe UI", system-ui, sans-serif;
+  --ld-size: 16px;
+  --ld-h1: 3rem;
+  --ld-h2: 1.4rem;
+  --ld-h2-transform: none;
+  --ld-h2-spacing: -0.02em;
+  --ld-radius: 12px;
+  --ld-maxw: 1120px;
+  --ld-section-gap: 64px;
+  --ld-photo: 120px;
+}
+.ld-app[data-theme="moderno"] .ld-toolbar {
+  border-bottom: 1px solid var(--ld-border);
+  backdrop-filter: saturate(1.4) blur(8px);
+  background: rgba(255, 255, 255, 0.86);
+}
+.ld-app[data-theme="moderno"] .ld-name { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.035em; line-height: 1.05; }
+.ld-app[data-theme="moderno"] .ld-h2 { border-bottom: 0; padding-bottom: 0; margin-bottom: 20px; }
+.ld-app[data-theme="moderno"] .ld-section > .ld-h2::before,
+.ld-app[data-theme="moderno"] .ld-analytics-head .ld-h2::before {
+  content: ""; width: 22px; height: 4px; border-radius: 2px; background: var(--ld-accent); align-self: center; margin-right: 2px;
+}
+.ld-app[data-theme="moderno"] .ld-analytics-head { border-bottom: 0; }
+.ld-app[data-theme="moderno"] .ld-count { background: var(--ld-accent-soft); color: var(--ld-accent); }
+.ld-app[data-theme="moderno"] .ld-nav ul { position: relative; }
+.ld-app[data-theme="moderno"] .ld-item { border-bottom-color: #f1f5f9; }
+.ld-app[data-theme="moderno"] .ld-ref-abnt .ld-title { font-weight: 600; }
+.ld-app[data-theme="moderno"] .ld-filters { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(6px); top: 48px; }
+.ld-app[data-theme="moderno"] .ld-metrics { background: var(--ld-card-bg); border-radius: var(--ld-radius); padding: 12px 14px; }
+.ld-app[data-theme="moderno"] .ld-hero { padding-top: 48px; }
+.ld-app[data-theme="moderno"] .ld-profile { gap: 28px; }

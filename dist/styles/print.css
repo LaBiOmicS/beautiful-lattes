@@ -1,0 +1,118 @@
+/* Beautiful Lattes — versão para impressão / PDF.
+ *
+ * Em @media print a interface (qualquer tema) some e entra .ld-print-root, montada por
+ * render.renderPrint no "beforeprint": o currículo completo, com tipografia de documento,
+ * independente do tema escolhido (temas escuros não gastam tinta). Margens, numeração de
+ * páginas e cabeçalho de página ficam em page.css (@page vale só no documento).
+ */
+
+.ld-print-root { display: none; }
+
+@media print {
+  .ld-mount { display: none !important; }
+  .ld-print-root { display: block; }
+}
+
+.ld-print-root {
+  /* Variáveis usadas pelas regras de base (listas, metadados, tags). */
+  --ld-bg: #ffffff;
+  --ld-surface: #ffffff;
+  --ld-text: #161616;
+  --ld-muted: #4a4a4a;
+  --ld-faint: #6e6e6e;
+  --ld-border: #cfcfcf;
+  --ld-accent: #1f3a5f;
+  --ld-accent-ink: #ffffff;
+  --ld-accent-soft: #eef2f7;
+  --ld-link: #161616;
+  --ld-self: #000000;
+  --ld-font-body: "Source Serif 4", "Source Serif Pro", Charter, Georgia, serif;
+  --ld-font-head: Inter, "Helvetica Neue", Arial, sans-serif;
+  --ld-font-ui: Inter, "Helvetica Neue", Arial, sans-serif;
+  --ld-font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --ld-size: 10pt;
+  --ld-small: 0.88em;
+  --ld-lh: 1.38;
+  --ld-h2: 11pt;
+  --ld-radius: 0;
+  --ld-item-gap: 3pt;
+  --ld-year-w: 5.2em;
+  --ld-section-gap: 14pt;
+
+  color: var(--ld-text); background: #fff;
+  font-family: var(--ld-font-body); font-size: var(--ld-size); line-height: var(--ld-lh);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.ld-print-root *, .ld-print-root *::before, .ld-print-root *::after { box-sizing: border-box; }
+.ld-print-root a { color: inherit; text-decoration: none; }
+.ld-print-root p { margin: 0 0 4pt; orphans: 3; widows: 3; }
+
+/* ------------------------------ Cabeçalho ------------------------------ */
+.ld-pr-head {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 18pt;
+  padding-bottom: 8pt; margin-bottom: 10pt; border-bottom: 1.6pt solid var(--ld-accent);
+}
+.ld-pr-name { margin: 0 0 3pt; font: 700 20pt/1.1 var(--ld-font-head); letter-spacing: -0.01em; color: #000; }
+.ld-pr-affil { margin: 0 0 1pt !important; font-size: 10.5pt; }
+.ld-pr-local { margin: 0 0 4pt !important; color: var(--ld-muted); font-size: 9.5pt; }
+.ld-pr-links { margin: 0 !important; font: 8.5pt/1.4 var(--ld-font-ui); color: var(--ld-muted); }
+.ld-pr-links span { color: var(--ld-faint); }
+.ld-pr-metrics { border-collapse: collapse; font: 8pt/1.3 var(--ld-font-ui); white-space: nowrap; }
+.ld-pr-metrics th { text-align: left; font-weight: 600; color: var(--ld-muted); text-transform: uppercase; letter-spacing: 0.04em; font-size: 7pt; border-bottom: 0.6pt solid var(--ld-border); padding: 0 6pt 2pt 0; }
+.ld-pr-metrics td { padding: 1.5pt 6pt 1.5pt 0; border-bottom: 0.4pt solid #e6e6e6; }
+.ld-pr-metrics td:not(:first-child), .ld-pr-metrics th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ------------------------------- Seções -------------------------------- */
+.ld-print .ld-section { margin: 0 0 var(--ld-section-gap); padding: 0 !important; border: 0 !important; background: none !important; display: block !important; }
+/* padding-top: o til de "Ã" maiúsculo passa da altura da linha; sem folga, o Chromium o
+   desenha no pé da página anterior quando o título é empurrado para a seguinte. */
+.ld-print .ld-h2 {
+  display: block;
+  margin: 0 0 5pt; padding: 3pt 0 2pt; border: 0; border-bottom: 0.6pt solid var(--ld-accent);
+  font: 700 var(--ld-h2)/1.2 var(--ld-font-head); color: var(--ld-accent);
+  text-transform: uppercase; letter-spacing: 0.06em;
+  break-after: avoid; page-break-after: avoid; break-inside: avoid;
+}
+.ld-print .ld-h2 .ld-count { margin-left: 5pt; }
+.ld-print .ld-h2::before, .ld-print .ld-h2::after { display: none !important; }
+.ld-print .ld-h3, .ld-print .ld-cat { margin: 7pt 0 3pt; font: 700 10pt/1.25 var(--ld-font-head); color: #000; break-after: avoid; }
+.ld-print .ld-h4 { margin: 5pt 0 2pt; font: 600 9.5pt/1.25 var(--ld-font-head); break-after: avoid; }
+.ld-print .ld-count {
+  font: 500 7.5pt/1 var(--ld-font-ui); color: var(--ld-faint); background: none; padding: 0; border: 0;
+}
+.ld-print details > summary { list-style: none; display: block; margin: 6pt 0 2pt; font: 600 9.5pt/1.25 var(--ld-font-head); color: var(--ld-muted); break-after: avoid; }
+.ld-print details > summary::-webkit-details-marker { display: none; }
+.ld-print details > summary::before { display: none !important; }
+
+/* Listas: ano na margem, texto alinhado. */
+.ld-print ul, .ld-print ol { margin: 0; padding: 0; list-style: none; }
+.ld-print .ld-item {
+  display: grid; grid-template-columns: var(--ld-year-w) minmax(0, 1fr); gap: 6pt;
+  padding: var(--ld-item-gap) 0; border: 0 !important; background: none !important;
+  break-inside: avoid; page-break-inside: avoid;
+}
+.ld-print .ld-year-col, .ld-print .ld-when { font: 8.5pt/1.5 var(--ld-font-ui); color: var(--ld-muted); font-variant-numeric: tabular-nums; padding-top: 0.5pt; white-space: normal; }
+.ld-print .ld-tl-item { display: grid; grid-template-columns: var(--ld-year-w) minmax(0, 1fr); gap: 6pt; padding: 3pt 0; border: 0 !important; break-inside: avoid; }
+/* Vínculos: o bloco de uma instituição pode ser longo; quebra entre páginas, mas o nome da
+   instituição não fica sozinho no pé da página. */
+.ld-print .ld-job { display: block; padding: 4pt 0; border: 0 !important; }
+.ld-print .ld-job-head { break-after: avoid; page-break-after: avoid; }
+.ld-print .ld-job-inst { font: 700 10pt/1.25 var(--ld-font-head); margin: 0; }
+.ld-print .ld-job-vinc li, .ld-print .ld-acts li { break-inside: avoid; }
+.ld-print .ld-acts { margin: 2pt 0 0; padding-left: 8pt; border-left: 0.6pt solid var(--ld-border); }
+.ld-print .ld-job-vinc li { grid-template-columns: 10.5em minmax(0, 1fr); gap: 6pt; }
+.ld-print .ld-item-body, .ld-print .ld-ref { font-size: 9.5pt; }
+.ld-print .ld-meta { font: 8.5pt/1.4 var(--ld-font-ui); color: var(--ld-muted); }
+.ld-print .ld-self { color: #000; font-weight: 700; }
+.ld-print .ld-badges { margin-top: 1pt; }
+.ld-print .ld-tag { font: 7.5pt/1.3 var(--ld-font-ui); padding: 0 3pt; border: 0.5pt solid var(--ld-border); border-radius: 2pt; background: none; color: var(--ld-muted); }
+.ld-print .ld-doi, .ld-print .ld-url { font: 7.5pt/1.3 var(--ld-font-mono); color: var(--ld-muted); }
+.ld-print .ld-prose p { text-align: justify; hyphens: auto; }
+.ld-print .ld-linhas { display: block; columns: 2; column-gap: 16pt; }
+.ld-print .ld-list-plain li { border: 0; padding: 1pt 0; }
+.ld-print .ld-person { color: inherit; }
+
+.ld-pr-foot {
+  margin-top: 16pt; padding-top: 4pt; border-top: 0.5pt solid var(--ld-border);
+  font: 7.5pt/1.4 var(--ld-font-ui); color: var(--ld-faint);
+}

@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "Beautiful Lattes",
+  "short_name": "Beautiful Lattes",
+  "version": "0.6.0",
+  "description": "Exibe currículos da nova Plataforma Lattes com designs limpos, profissionais e científicos, usando a API pública do CNPq.",
+  "minimum_chrome_version": "110",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Beautiful Lattes",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://busca-cv-lattes.cnpq.br/*",
+    "https://busca-cv-lattes-api.cnpq.br/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://busca-cv-lattes.cnpq.br/*"
+      ],
+      "js": [
+        "src/util.js",
+        "src/themes.js",
+        "src/api.js",
+        "src/model.js",
+        "src/cite.js",
+        "src/charts.js",
+        "src/analytics.js",
+        "src/lattinho.js",
+        "src/export.js",
+        "src/render.js",
+        "src/content.js"
+      ],
+      "css": [
+        "styles/page.css"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "styles/base.css",
+        "styles/analytics.css",
+        "styles/themes.css",
+        "styles/modern.css",
+        "styles/polish.css",
+        "styles/lattinho.css",
+        "styles/mobile.css",
+        "styles/print.css"
+      ],
+      "matches": [
+        "https://busca-cv-lattes.cnpq.br/*"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Beautiful Lattes</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <span class="logo">L</span>
+    <div>
+      <h1>Beautiful Lattes</h1>
+      <p>Designs limpos para a nova Plataforma Lattes</p>
+    </div>
+  </header>
+
+  <label class="switch">
+    <input type="checkbox" id="enabled">
+    <span>Ativar nos currículos</span>
+  </label>
+
+  <h2>Tema</h2>
+  <div id="themes" class="themes" role="radiogroup" aria-label="Tema"></div>
+
+  <h2>Tema no celular</h2>
+  <select id="themeMobile" class="select" aria-label="Tema no celular"></select>
+  <p class="hint">Usado em telas de até 640px (celular ou janela estreita). Todos os temas
+    têm layout próprio para celular, com menu de seções em abas.</p>
+
+  <h2>Estilo de referência</h2>
+  <div id="cite" class="seg" role="radiogroup" aria-label="Estilo de referência"></div>
+
+  <footer>
+    Funciona em <code>busca-cv-lattes.cnpq.br/curriculo/…</code>.
+    As alterações são aplicadas na hora.
+  </footer>
+
+  <script src="../src/themes.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
