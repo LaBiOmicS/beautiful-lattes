@@ -2,7 +2,9 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem o `dist/manifest.json`.
 
-## [Não publicado]
+## [0.7.0] — 2026-12-03
+
+Versão alfa.
 
 ### Novo
 - **Aviso de versão nova na instalação manual**: no máximo uma vez por dia, a extensão consulta a última versão publicada no GitHub. Se houver uma mais nova, o ícone ganha um "1", a barra do currículo mostra "Versão X disponível" ("Atualizar" no celular) e o popup traz o link do .zip, o passo a passo e o botão "Recarregar extensão". O popup também mostra a versão instalada, tem "Verificar agora" e a opção de desligar o aviso. Instalada pela Chrome Web Store, a extensão não faz essa consulta.

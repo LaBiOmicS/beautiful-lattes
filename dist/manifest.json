@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Beautiful Lattes",
   "short_name": "Beautiful Lattes",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Exibe currículos da nova Plataforma Lattes com designs limpos, profissionais e científicos, usando a API pública do CNPq.",
   "minimum_chrome_version": "110",
   "icons": {

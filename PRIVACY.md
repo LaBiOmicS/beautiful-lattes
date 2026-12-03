@@ -1,6 +1,6 @@
 # Política de Privacidade — Beautiful Lattes
 
-*Última atualização: dezembro de 2026 (versão 0.6.0)*
+*Última atualização: dezembro de 2026 (versão 0.7.0)*
 
 ## Resumo
 

@@ -210,7 +210,7 @@ Se o Beautiful Lattes ajudou no seu trabalho, cite a versão que você usou. Os 
               Universidade de Mogi das Cruzes}},
   title   = {{Beautiful Lattes}: o Currículo Lattes com design,
              análise e exportação},
-  version = {0.6.0},
+  version = {0.7.0},
   note    = {Versão alfa},
   year    = {2026},
   url     = {https://github.com/LaBiOmicS/beautiful-lattes}
